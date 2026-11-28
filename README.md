@@ -201,7 +201,7 @@ continuum ones in `IsotropicVariance.Cited`.
 Kesten's bound assumes $\nu(\lbrace0\rbrace)\lt p_T(d)$, the critical value for a finite expected
 cluster size. It holds under (W) because $p_T(d)=p_c(d)$ [DCT, Theorem 1.1].
 
-## Corrections
+## Deviations and errata
 
 The Lean statements follow the versions of the papers in [`papers/`](papers/), and differ from the
 printed statements only in form. [`docs/FORMALIZATION-NOTES.md`](docs/FORMALIZATION-NOTES.md) lists
