@@ -14,10 +14,14 @@ A Lean 4 formalization of the two papers
 > preprint, version submitted to arXiv on October 30, 2026 (19 pages), formalized in the library
 > `IsotropicVariance`.
 
-The main theorem of the lattice paper and the two main theorems of the continuum paper are proved in
-Lean, with exactly the hypotheses of the papers. Every result of other works that their proofs use is
-stated and proved here as well, so nothing is assumed. The libraries contain no `sorry` and use only
-the standard axioms. Statement numbers are those of the versions in [`papers/`](papers/).
+In first-passage percolation, random weights on the edges of $\mathbb Z^d$, or a random density on
+$\mathbb R^d$, define a random metric, and the passage time $T(0,x)$ is the distance from $0$ to
+$x$. The two papers prove that the variance of $T(0,x)$ is at most of order
+$\vert x\vert^{1-\varepsilon}$ for some $\varepsilon\gt0$, improving Kesten's bound of order
+$\vert x\vert$: on $\mathbb Z^d$ in every direction in which the limit shape satisfies a curvature
+condition, and for rotationally invariant models on $\mathbb R^d$ in every dimension. The main theorems of both papers are proved in
+Lean with exactly the hypotheses of the papers, and so is every result of other works that the proofs
+use; nothing is assumed, and the proofs use only the standard axioms of Lean.
 
 ## The papers
 
@@ -34,6 +38,7 @@ barrier for rotationally invariant first-passage percolation in the plane [BSS23
 papers modify their induction on scales. The continuum paper proves a power bound for rotationally
 invariant models in every dimension. The lattice paper proves it on $\mathbb Z^d$ in every direction
 in which the limit shape is curved. Neither paper uses a result of [BSS23] or [BSS26] as an input.
+Statement numbers are those of the versions in [`papers/`](papers/).
 
 ### The lattice paper
 
@@ -159,7 +164,7 @@ How to read the statements:
   time is almost everywhere measurable. The variance is Mathlib's `evariance`, with values in
   $[0,\infty]$, so a finite bound asserts finite variance.
 
-## Results of other works, proved here
+## Results of other works
 
 Every result of other works that the proofs use is stated in [`CurvatureVariance/Statements/Inputs`](CurvatureVariance/Statements/Inputs)
 or [`IsotropicVariance/Statements/Cited`](IsotropicVariance/Statements/Cited), in the form the
@@ -196,14 +201,14 @@ continuum ones in `IsotropicVariance.Cited`.
 Kesten's bound assumes $\nu(\lbrace0\rbrace)\lt p_T(d)$, the critical value for a finite expected
 cluster size. It holds under (W) because $p_T(d)=p_c(d)$ [DCT, Theorem 1.1].
 
-## Deviations and errata
+## Corrections
 
-The Lean statements follow the versions of the papers in [`papers/`](papers/).
-[`docs/FORMALIZATION-NOTES.md`](docs/FORMALIZATION-NOTES.md) lists 33 deviations of form, 19 for the
-lattice paper and 14 for the continuum paper. They are mostly conventions, explicit quantifiers in
-place of "sufficiently large", and cited results stated in the form the papers use. None changes the
-main results. The same file records where the formal proofs take a different route from the printed
-ones.
+The Lean statements follow the versions of the papers in [`papers/`](papers/), and differ from the
+printed statements only in form. [`docs/FORMALIZATION-NOTES.md`](docs/FORMALIZATION-NOTES.md) lists
+these 33 deviations, 19 for the lattice paper and 14 for the continuum paper. They are mostly
+conventions, explicit quantifiers in place of "sufficiently large", and cited results stated in the
+form the papers use. None changes the main results. The same file records where the formal proofs
+take a different route from the printed ones.
 
 [`docs/bss-errata`](docs/bss-errata) contains two checked lists of errors and proof gaps in the
 papers of Basu, Sidoravicius and Sly: 73 items for [BSS23] and 78 for [BSS26]. They come from a
@@ -231,7 +236,7 @@ uses a result of [BSS23] or [BSS26].
   `Classical.choice` and `Quot.sound`.
 - **Independent check of the statements.** Each main theorem is restated using Mathlib alone in a
   `Challenge.lean`, which defines every notion it uses. The matching `Solution.lean` proves the same
-  statements from the library. [Lean's comparator](https://github.com/leanprover/comparator) checks
+  statements from the library. [leanprover/comparator](https://github.com/leanprover/comparator) checks
   that the two agree, that only the standard axioms are used, and replays the proof through Lean's
   kernel and independent kernel checkers.
 
@@ -250,9 +255,6 @@ uses a result of [BSS23] or [BSS26].
   comparator files, checks the source requirements, audits the axioms and checks the metadata and
   this README. The **Comparator audit** workflow ("Comparators") runs the four comparators after each
   successful build on `main`.
-
-`CurvatureVariance/` and `IsotropicVariance/` contain 974 Lean files with about 145,000 lines, built
-on Mathlib alone.
 
 ## Building
 
@@ -277,6 +279,8 @@ python3 scripts/check-lean-sources.py
 python3 scripts/check-metadata.py
 ```
 
+### Running the comparators
+
 To run the comparators as the Palomar registry does (requires `bubblewrap`; on Ubuntu 24.04 also
 `sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0`), after the build:
 
@@ -288,6 +292,9 @@ scripts/verify-comparators.sh LatticeVariance    # one of them
 One comparator run takes about 6 to 13 minutes on a 16-core machine.
 
 ## Repository layout
+
+`CurvatureVariance/` and `IsotropicVariance/`, with their root files, contain 976 Lean files with
+about 145,000 lines, built on Mathlib alone.
 
 ```text
 CurvatureVariance/
@@ -307,10 +314,10 @@ scripts/         the axiom, source, metadata and comparator checks
 
 ## How this was built
 
-The Lean code was written with AI assistance, by Claude Opus 5.5 and GPT-6.1 Sol agents, under the
-direction of the authors. Every proof is checked by the Lean kernel. The models, tools and review
-process are disclosed in [formalization.yaml](formalization.yaml), following the
-[formalization.yaml](https://github.com/mathlib-initiative/formalization.yaml) standard.
+The Lean code was written with AI assistance, using models from Anthropic (Claude) and OpenAI (GPT),
+under the direction of the authors. Every proof is checked by the Lean kernel. The models, tools and
+review process are recorded in [`formalization.yaml`](formalization.yaml), following the
+[mathlib-initiative](https://github.com/mathlib-initiative/formalization.yaml) standard.
 
 ## Authors and citation
 
