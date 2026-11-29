@@ -19,9 +19,9 @@ $\mathbb R^d$, define a random metric, and the passage time $T(0,x)$ is the dist
 $x$. The two papers prove that the variance of $T(0,x)$ is at most of order
 $\vert x\vert^{1-\varepsilon}$ for some $\varepsilon\gt0$, improving Kesten's bound of order
 $\vert x\vert$: on $\mathbb Z^d$ in every direction in which the limit shape satisfies a curvature
-condition, and for rotationally invariant models on $\mathbb R^d$ in every dimension. The main theorems of both papers are proved in
-Lean with exactly the hypotheses of the papers, and so is every result of other works that the proofs
-use; nothing is assumed, and the proofs use only the standard axioms of Lean.
+condition, and for rotationally invariant models on $\mathbb R^d$ in every dimension. The Lean
+proofs of the main results use only the standard axioms. The [formalization notes](docs/FORMALIZATION-NOTES.md)
+record the statement choices and the scope of the cited results.
 
 ## The papers
 
@@ -108,7 +108,7 @@ The table lists the theorem statements used by the comparators.
 | Continuum paper, Theorem 1.2, white noise | [`IsotropicVariance.lintegral_exp_passageTime_le_of_isWhiteNoise`](IsotropicVariance/Statements/Main/LintegralExpPassageTimeLeOfIsWhiteNoise.lean) |
 | Continuum paper, Theorem 1.2, Poisson process | [`IsotropicVariance.lintegral_exp_passageTime_le_of_isPoissonProcess`](IsotropicVariance/Statements/Main/LintegralExpPassageTimeLeOfIsPoissonProcess.lean) |
 
-The continuum bounds also hold on arbitrary probability spaces. The
+The continuum exponential-moment bounds also hold on arbitrary probability spaces. The
 [white-noise and convolution proofs](IsotropicVariance/Providers/WhiteNoiseOnProbabilitySpace.lean)
 transport the estimate from the law of the white-noise configuration. The
 [Poisson proof](IsotropicVariance/Providers/PoissonOnProbabilitySpace.lean) transports it from
