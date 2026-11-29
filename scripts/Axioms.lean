@@ -30,6 +30,8 @@ import CurvatureVariance.Statements.Companions.ExistsIsTimeConstant
 import CurvatureVariance.Statements.Companions.IsIIDWeightsUnique
 import CurvatureVariance.Statements.Companions.IsTimeConstantUnique
 import IsotropicVariance.Statements.Main.LintegralExpPassageTimeLe
+import IsotropicVariance.Providers.PoissonOnProbabilitySpace
+import IsotropicVariance.Providers.WhiteNoiseOnProbabilitySpace
 import IsotropicVariance.Statements.Main.LintegralExpPassageTimeLeOfIsPoissonProcess
 import IsotropicVariance.Statements.Main.LintegralExpPassageTimeLeOfIsWhiteNoise
 import IsotropicVariance.Statements.Main.VariancePassageTimeLe
@@ -96,6 +98,9 @@ beyond `propext`, `Classical.choice` and `Quot.sound`.
 #print axioms IsotropicVariance.lintegral_exp_passageTime_le
 #print axioms IsotropicVariance.lintegral_exp_passageTime_le_of_isPoissonProcess
 #print axioms IsotropicVariance.lintegral_exp_passageTime_le_of_isWhiteNoise
+#print axioms IsotropicVariance.Providers.lintegral_exp_passageTime_le_on_measureSpace
+#print axioms IsotropicVariance.Providers.lintegral_exp_passageTime_le_of_isWhiteNoise_on_measureSpace
+#print axioms IsotropicVariance.Providers.lintegral_exp_passageTime_le_of_isPoissonProcess_on_measureSpace
 #print axioms IsotropicVariance.variance_passageTime_le
 #print axioms IsotropicVariance.variance_passageTime_le_of_isPoissonProcess
 #print axioms IsotropicVariance.variance_passageTime_le_of_isWhiteNoise

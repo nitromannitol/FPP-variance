@@ -99,7 +99,7 @@ for $\vert x\vert\ge1$.
 
 The main theorems are in [`CurvatureVariance/Statements/Main`](CurvatureVariance/Statements/Main)
 and [`IsotropicVariance/Statements/Main`](IsotropicVariance/Statements/Main), one theorem per file.
-Their hypotheses are those of the papers and nothing else.
+The table lists the theorem statements used by the comparators.
 
 | Paper | Lean declaration |
 | --- | --- |
@@ -107,6 +107,12 @@ Their hypotheses are those of the papers and nothing else.
 | Continuum paper, Theorem 1.1 | [`IsotropicVariance.lintegral_exp_passageTime_le`](IsotropicVariance/Statements/Main/LintegralExpPassageTimeLe.lean) |
 | Continuum paper, Theorem 1.2, white noise | [`IsotropicVariance.lintegral_exp_passageTime_le_of_isWhiteNoise`](IsotropicVariance/Statements/Main/LintegralExpPassageTimeLeOfIsWhiteNoise.lean) |
 | Continuum paper, Theorem 1.2, Poisson process | [`IsotropicVariance.lintegral_exp_passageTime_le_of_isPoissonProcess`](IsotropicVariance/Statements/Main/LintegralExpPassageTimeLeOfIsPoissonProcess.lean) |
+
+The continuum bounds also hold on arbitrary probability spaces. The
+[white-noise and convolution proofs](IsotropicVariance/Providers/WhiteNoiseOnProbabilitySpace.lean)
+transport the estimate from the law of the white-noise configuration. The
+[Poisson proof](IsotropicVariance/Providers/PoissonOnProbabilitySpace.lean) transports it from
+the canonical Poisson carrier.
 
 The variance bounds are proved too.
 
