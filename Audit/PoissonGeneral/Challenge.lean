@@ -70,7 +70,8 @@ notion the theorems use is defined below, as the paper defines it.
   with `|x| ≥ r₀`, where `ε > 0` and `r₀` are chosen before `x`
   (`variance_passageTime_le_norm_of_isPoissonProcess`). The variance is Mathlib's `evariance`, with
   values in `[0, ∞]`; a finite value means that the passage time is square integrable and
-  `evariance` is then its variance.
+  `evariance` is then its variance. Both variance declarations require
+  a standard Borel ambient probability space.
 
 The companion theorem `exists_isPoissonProcess` states that the Poisson process of every
 intensity exists on a standard Borel probability space, so the hypothesis
@@ -236,11 +237,9 @@ theorem lintegral_exp_passageTime_le_of_isPoissonProcess {m : ℕ} (hm : 1 ≤ m
               (|passageTime (ρ (η ω)) 0 x - μ * ‖x‖| / (C * ‖x‖ ^ ((1 - ε) / 2)))) ∂P ≤ 2 := by
   sorry
 
-/-- **Variance bound** at the points `t e₁`, which follows from Theorem 1.2 (`thm:general`), for a
-homogeneous Poisson process. Under the hypotheses of
-`lintegral_exp_passageTime_le_of_isPoissonProcess`, there is `ε > 0` such that, for every
-sufficiently large `t`, the passage time `T(0, t e₁)` is a random variable with
-`Var T(0, t e₁) ≤ t^{1-ε}`. -/
+/-- **Variance at `t e₁`.** Under the hypotheses of Theorem 1.2 for Poisson noise and a standard Borel
+ambient probability space, for some `ε > 0` and all sufficiently large `t`, `T(0, t e₁)` is a random
+variable with `Var T(0, t e₁) ≤ t^{1-ε}`. -/
 theorem variance_passageTime_le_of_isPoissonProcess {m : ℕ} (hm : 1 ≤ m) {lam : ℝ≥0}
     (hlam : 0 < lam) {Ω : Type*} [MeasurableSpace Ω] [StandardBorelSpace Ω] {P : Measure Ω}
     [IsProbabilityMeasure P] {η : Ω → Measure (Pt m)} (hη : IsPoissonProcess lam η P)
@@ -252,11 +251,9 @@ theorem variance_passageTime_le_of_isPoissonProcess {m : ℕ} (hm : 1 ≤ m) {la
           ENNReal.ofReal (t ^ (1 - ε)) := by
   sorry
 
-/-- **Variance bound** at every point, which follows from Theorem 1.2 (`thm:general`), for a
-homogeneous Poisson process. Under the hypotheses of
-`lintegral_exp_passageTime_le_of_isPoissonProcess`, there are `ε > 0` and `r₀` such that, for
-every point `x` with `|x| ≥ r₀`, the passage time `T(0, x)` is a random variable with
-`Var T(0, x) ≤ |x|^{1-ε}`. -/
+/-- **Variance at every point.** Under the hypotheses of Theorem 1.2 for Poisson noise and a standard
+Borel ambient probability space, some `ε > 0` and `r₀` give a random variable `T(0, x)` with
+`Var T(0, x) ≤ |x|^{1-ε}` for every `x` with `|x| ≥ r₀`. -/
 theorem variance_passageTime_le_norm_of_isPoissonProcess {m : ℕ} (hm : 1 ≤ m) {lam : ℝ≥0}
     (hlam : 0 < lam) {Ω : Type*} [MeasurableSpace Ω] [StandardBorelSpace Ω] {P : Measure Ω}
     [IsProbabilityMeasure P] {η : Ω → Measure (Pt m)} (hη : IsPoissonProcess lam η P)

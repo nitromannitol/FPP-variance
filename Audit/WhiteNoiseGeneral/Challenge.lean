@@ -67,7 +67,8 @@ theorems use is defined below, as the paper defines it.
   `|x| ≥ r₀`, where `ε > 0` and `r₀` are chosen before `x`
   (`variance_passageTime_le_norm_of_isWhiteNoise`). The variance is Mathlib's `evariance`, with
   values in `[0, ∞]`; a finite value means that the passage time is square integrable and
-  `evariance` is then its variance.
+  `evariance` is then its variance. Both variance declarations require
+  a standard Borel ambient probability space.
 
 Two companion theorems show that the hypotheses can be met: white noise exists on a standard
 Borel probability space (`exists_isWhiteNoise`), and the density `ψ(χ∗ω)` of Theorem 1.1
@@ -254,9 +255,8 @@ theorem lintegral_exp_passageTime_le_of_isWhiteNoise {m : ℕ} (hm : 1 ≤ m) {�
               (|passageTime (ρ (W ω)) 0 x - μ * ‖x‖| / (C * ‖x‖ ^ ((1 - ε) / 2)))) ∂P ≤ 2 := by
   sorry
 
-/-- **Variance bound** at the points `t e₁`, which follows from Theorem 1.2 (`thm:general`), for
-Gaussian white noise. Under the hypotheses of `lintegral_exp_passageTime_le_of_isWhiteNoise`, there
-is `ε > 0` such that, for every sufficiently large `t`, the passage time `T(0, t e₁)` is a random
+/-- **Variance at `t e₁`.** Under the hypotheses of Theorem 1.2 for white noise and a standard Borel
+ambient probability space, for some `ε > 0` and all sufficiently large `t`, `T(0, t e₁)` is a random
 variable with `Var T(0, t e₁) ≤ t^{1-ε}`. -/
 theorem variance_passageTime_le_of_isWhiteNoise {m : ℕ} (hm : 1 ≤ m) {Ω : Type*}
     [MeasurableSpace Ω] [StandardBorelSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
@@ -269,10 +269,9 @@ theorem variance_passageTime_le_of_isWhiteNoise {m : ℕ} (hm : 1 ≤ m) {Ω : T
           ENNReal.ofReal (t ^ (1 - ε)) := by
   sorry
 
-/-- **Variance bound** at every point, which follows from Theorem 1.2 (`thm:general`), for Gaussian
-white noise. Under the hypotheses of `lintegral_exp_passageTime_le_of_isWhiteNoise`, there are
-`ε > 0` and `r₀` such that, for every point `x` with `|x| ≥ r₀`, the passage time `T(0, x)` is a
-random variable with `Var T(0, x) ≤ |x|^{1-ε}`. -/
+/-- **Variance at every point.** Under the hypotheses of Theorem 1.2 for white noise and a standard
+Borel ambient probability space, some `ε > 0` and `r₀` give a random variable `T(0, x)` with
+`Var T(0, x) ≤ |x|^{1-ε}` for every `x` with `|x| ≥ r₀`. -/
 theorem variance_passageTime_le_norm_of_isWhiteNoise {m : ℕ} (hm : 1 ≤ m) {Ω : Type*}
     [MeasurableSpace Ω] [StandardBorelSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
     {W : Ω → WhiteNoiseConfig (Pt m)} (hW : IsWhiteNoise W P)

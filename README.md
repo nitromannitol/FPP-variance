@@ -113,7 +113,8 @@ The continuum exponential-moment challenges allow arbitrary probability spaces. 
 [white-noise and convolution proofs](IsotropicVariance/Providers/WhiteNoiseOnProbabilitySpace.lean)
 transport the estimate from the law of the white-noise configuration. The
 [Poisson proof](IsotropicVariance/Providers/PoissonOnProbabilitySpace.lean) transports it from
-the canonical Poisson carrier.
+the canonical Poisson carrier. The separate existence companions construct white noise and
+Poisson noise on standard Borel probability spaces.
 
 The variance bounds are proved too.
 
@@ -123,7 +124,8 @@ The variance bounds are proved too.
 | Lattice, $\mathrm{Var}~T(0,\lfloor n\xi\rfloor)\le n^{1-\varepsilon}$ for $n\ge n_0$, uniformly in the direction (a corollary that the paper does not state) | [`CurvatureVariance.evariance_passageTime_floorVertex_le_uniform`](CurvatureVariance/Statements/Main/EvariancePassageTimeFloorVertexLeUniform.lean) |
 | Lattice, the same bound at one direction, under an expansion of the form of (Curv) on any complementary hyperplane (not in the paper, and not a corollary of Theorem 1.1) | [`CurvatureVariance.evariance_passageTime_floorVertex_le`](CurvatureVariance/Statements/Main/EvariancePassageTimeFloorVertexLe.lean) |
 
-For the continuum paper, the variance bounds are proved in the form
+Each continuum variance declaration below also requires a standard Borel ambient probability
+space. The bounds have the form
 $\mathrm{Var}~T(0,x)\le\vert x\vert^{1-\varepsilon}$, which follows by decreasing $\varepsilon$. Each
 holds at the points $te_1$ for $t\ge t_0$, and at every point $x$ with $\vert x\vert\ge r_0$.
 
