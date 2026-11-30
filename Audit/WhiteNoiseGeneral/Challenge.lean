@@ -236,13 +236,13 @@ noncomputable def passageTime {m : ℕ} (σ : Pt m → ℝ) (u v : Pt m) : ℝ :
 open Filter Topology
 
 /-- **Fluctuation bound for general densities** (Theorem 1.2, `thm:general`), for Gaussian white
-noise. Let `d = m + 1 ≥ 2`, let `W` be white noise on a standard Borel probability space, and let
+noise. Let `d = m + 1 ≥ 2`, let `W` be white noise on a probability space, and let
 the density `ρ` satisfy Assumption A (`ass:local`). Then the time constant
 `μ = lim_{t→∞} t⁻¹ E[T(0, t e₁)]` exists, and there are `ε > 0` and `C > 0` such that, for every
 point `x` with `|x| ≥ 1`, the passage time `T(0, x)` is a random variable with
 `E[exp(|T(0, x) − μ|x|| / (C |x|^{(1−ε)/2}))] ≤ 2`. -/
 theorem lintegral_exp_passageTime_le_of_isWhiteNoise {m : ℕ} (hm : 1 ≤ m) {Ω : Type*}
-    [MeasurableSpace Ω] [StandardBorelSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+    [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
     {W : Ω → WhiteNoiseConfig (Pt m)} (hW : IsWhiteNoise W P)
     {ρ : WhiteNoiseConfig (Pt m) → Pt m → ℝ}
     (hρ : IsLocalDensity WhiteNoiseConfig.AgreeOn WhiteNoiseConfig.IsMovedBy ρ) :

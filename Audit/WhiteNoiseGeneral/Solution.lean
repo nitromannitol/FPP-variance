@@ -11,12 +11,13 @@ public import IsotropicVariance.Statements.Main.LintegralExpPassageTimeLeOfIsWhi
 public import IsotropicVariance.Statements.Main.VariancePassageTimeLeOfIsWhiteNoise
 public import IsotropicVariance.Statements.Main.VariancePassageTimeLeNormOfIsWhiteNoise
 import IsotropicVariance.Infra.Example.LocalDensity
+import IsotropicVariance.Providers.WhiteNoiseOnProbabilitySpace
 
 /-!
 # General densities, for white noise: the solution
 
 This module proves the five theorems of `Audit.WhiteNoiseGeneral.Challenge` from the library's
-`IsotropicVariance.lintegral_exp_passageTime_le_of_isWhiteNoise`,
+`IsotropicVariance.Providers.lintegral_exp_passageTime_le_of_isWhiteNoise_on_measureSpace`,
 `IsotropicVariance.variance_passageTime_le_of_isWhiteNoise`,
 `IsotropicVariance.variance_passageTime_le_norm_of_isWhiteNoise` (at every point),
 `IsotropicVariance.exists_isWhiteNoise` and
@@ -91,7 +92,7 @@ end IsLocalDensity
 open Filter Topology
 
 theorem lintegral_exp_passageTime_le_of_isWhiteNoise {m : ℕ} (hm : 1 ≤ m) {Ω : Type*}
-    [MeasurableSpace Ω] [StandardBorelSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+    [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
     {W : Ω → WhiteNoiseConfig (Pt m)} (hW : IsWhiteNoise W P)
     {ρ : WhiteNoiseConfig (Pt m) → Pt m → ℝ}
     (hρ : IsLocalDensity WhiteNoiseConfig.AgreeOn WhiteNoiseConfig.IsMovedBy ρ) :
@@ -102,7 +103,7 @@ theorem lintegral_exp_passageTime_le_of_isWhiteNoise {m : ℕ} (hm : 1 ≤ m) {�
           ∫⁻ ω, ENNReal.ofReal (Real.exp
               (|passageTime (ρ (W ω)) 0 x - μ * ‖x‖| / (C * ‖x‖ ^ ((1 - ε) / 2)))) ∂P ≤ 2 := by
   simp only [passageTime_eq_lib]
-  exact IsotropicVariance.lintegral_exp_passageTime_le_of_isWhiteNoise hm hW hρ.toLib
+  exact IsotropicVariance.Providers.lintegral_exp_passageTime_le_of_isWhiteNoise_on_measureSpace hm hW hρ.toLib
 
 theorem variance_passageTime_le_of_isWhiteNoise {m : ℕ} (hm : 1 ≤ m) {Ω : Type*}
     [MeasurableSpace Ω] [StandardBorelSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]

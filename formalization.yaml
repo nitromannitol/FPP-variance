@@ -213,20 +213,20 @@ status:
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []
-    - declaration: "IsotropicVariance.lintegral_exp_passageTime_le"
-      file: "IsotropicVariance/Statements/Main/LintegralExpPassageTimeLe.lean"
+    - declaration: "IsotropicVariance.Providers.lintegral_exp_passageTime_le_on_measureSpace"
+      file: "IsotropicVariance/Providers/WhiteNoiseOnProbabilitySpace.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "Audit/IsotropicMetric/comparator.json"
       literature_dependencies: []
-    - declaration: "IsotropicVariance.lintegral_exp_passageTime_le_of_isWhiteNoise"
-      file: "IsotropicVariance/Statements/Main/LintegralExpPassageTimeLeOfIsWhiteNoise.lean"
+    - declaration: "IsotropicVariance.Providers.lintegral_exp_passageTime_le_of_isWhiteNoise_on_measureSpace"
+      file: "IsotropicVariance/Providers/WhiteNoiseOnProbabilitySpace.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "Audit/WhiteNoiseGeneral/comparator.json"
       literature_dependencies: []
-    - declaration: "IsotropicVariance.lintegral_exp_passageTime_le_of_isPoissonProcess"
-      file: "IsotropicVariance/Statements/Main/LintegralExpPassageTimeLeOfIsPoissonProcess.lean"
+    - declaration: "IsotropicVariance.Providers.lintegral_exp_passageTime_le_of_isPoissonProcess_on_measureSpace"
+      file: "IsotropicVariance/Providers/PoissonOnProbabilitySpace.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "Audit/PoissonGeneral/comparator.json"

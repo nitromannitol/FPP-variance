@@ -10,12 +10,14 @@ public import IsotropicVariance.Statements.Companions.ExistsIsWhiteNoise
 public import IsotropicVariance.Statements.Main.LintegralExpPassageTimeLe
 public import IsotropicVariance.Statements.Main.VariancePassageTimeLe
 public import IsotropicVariance.Statements.Main.VariancePassageTimeLeNorm
+import IsotropicVariance.Providers.WhiteNoiseOnProbabilitySpace
 
 /-!
 # Fluctuation bound: the solution
 
 This module proves the four theorems of `Audit.IsotropicMetric.Challenge` from the library's
-`IsotropicVariance.lintegral_exp_passageTime_le`, `IsotropicVariance.variance_passageTime_le`,
+`IsotropicVariance.Providers.lintegral_exp_passageTime_le_on_measureSpace`,
+`IsotropicVariance.variance_passageTime_le`,
 `IsotropicVariance.variance_passageTime_le_norm` (at every point) and
 `IsotropicVariance.exists_isWhiteNoise`. The challenge's definitions come from
 `Audit.IsotropicMetric.SolutionDefs`.
@@ -66,7 +68,7 @@ theorem passageTime_eq_lib {m : ℕ} (σ : Pt m → ℝ) (u v : Pt m) :
 open Filter Topology
 
 theorem lintegral_exp_passageTime_le {m : ℕ} (hm : 1 ≤ m) {Ω : Type*} [MeasurableSpace Ω]
-    [StandardBorelSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+    {P : Measure Ω} [IsProbabilityMeasure P]
     {W : Ω → WhiteNoiseConfig (Pt m)} (hW : IsWhiteNoise W P) (χ : 𝓓((⊤ : Opens (Pt m)), ℝ))
     (hχ_radial : ∀ x y : Pt m, ‖x‖ = ‖y‖ → χ x = χ y)
     (hχ_support : tsupport ⇑χ ⊆ Metric.closedBall 0 1) (ψ : ℝ → ℝ) (hψ : Continuous ψ)
@@ -79,8 +81,8 @@ theorem lintegral_exp_passageTime_le {m : ℕ} (hm : 1 ≤ m) {Ω : Type*} [Meas
               (|passageTime (convolutionDensity χ ψ (W ω)) 0 x - μ * ‖x‖| /
                 (C * ‖x‖ ^ ((1 - ε) / 2)))) ∂P ≤ 2 := by
   simp only [passageTime_eq_lib]
-  exact IsotropicVariance.lintegral_exp_passageTime_le hm hW χ hχ_radial hχ_support ψ hψ a b ha
-    hψ_bounds
+  exact IsotropicVariance.Providers.lintegral_exp_passageTime_le_on_measureSpace hm hW χ
+    hχ_radial hχ_support ψ hψ a b ha hψ_bounds
 
 theorem variance_passageTime_le {m : ℕ} (hm : 1 ≤ m) {Ω : Type*} [MeasurableSpace Ω]
     [StandardBorelSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]

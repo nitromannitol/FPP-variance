@@ -104,9 +104,9 @@ The table lists the theorem statements used by the comparators.
 | Paper | Lean declaration |
 | --- | --- |
 | Lattice paper, Theorem 1.1 | [`CurvatureVariance.lintegral_exp_passageTime_le`](CurvatureVariance/Statements/Main/LintegralExpPassageTimeLe.lean) |
-| Continuum paper, Theorem 1.1 | [`IsotropicVariance.lintegral_exp_passageTime_le`](IsotropicVariance/Statements/Main/LintegralExpPassageTimeLe.lean) |
-| Continuum paper, Theorem 1.2, white noise | [`IsotropicVariance.lintegral_exp_passageTime_le_of_isWhiteNoise`](IsotropicVariance/Statements/Main/LintegralExpPassageTimeLeOfIsWhiteNoise.lean) |
-| Continuum paper, Theorem 1.2, Poisson process | [`IsotropicVariance.lintegral_exp_passageTime_le_of_isPoissonProcess`](IsotropicVariance/Statements/Main/LintegralExpPassageTimeLeOfIsPoissonProcess.lean) |
+| Continuum paper, Theorem 1.1 | [`IsotropicVariance.Providers.lintegral_exp_passageTime_le_on_measureSpace`](IsotropicVariance/Providers/WhiteNoiseOnProbabilitySpace.lean) |
+| Continuum paper, Theorem 1.2, white noise | [`IsotropicVariance.Providers.lintegral_exp_passageTime_le_of_isWhiteNoise_on_measureSpace`](IsotropicVariance/Providers/WhiteNoiseOnProbabilitySpace.lean) |
+| Continuum paper, Theorem 1.2, Poisson process | [`IsotropicVariance.Providers.lintegral_exp_passageTime_le_of_isPoissonProcess_on_measureSpace`](IsotropicVariance/Providers/PoissonOnProbabilitySpace.lean) |
 
 The continuum exponential-moment bounds also hold on arbitrary probability spaces. The
 [white-noise and convolution proofs](IsotropicVariance/Providers/WhiteNoiseOnProbabilitySpace.lean)

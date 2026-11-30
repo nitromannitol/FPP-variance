@@ -10,12 +10,13 @@ public import IsotropicVariance.Statements.Companions.ExistsIsPoissonProcess
 public import IsotropicVariance.Statements.Main.LintegralExpPassageTimeLeOfIsPoissonProcess
 public import IsotropicVariance.Statements.Main.VariancePassageTimeLeOfIsPoissonProcess
 public import IsotropicVariance.Statements.Main.VariancePassageTimeLeNormOfIsPoissonProcess
+import IsotropicVariance.Providers.PoissonOnProbabilitySpace
 
 /-!
 # General densities, for a Poisson process: the solution
 
 This module proves the four theorems of `Audit.PoissonGeneral.Challenge` from the library's
-`IsotropicVariance.lintegral_exp_passageTime_le_of_isPoissonProcess`,
+`IsotropicVariance.Providers.lintegral_exp_passageTime_le_of_isPoissonProcess_on_measureSpace`,
 `IsotropicVariance.variance_passageTime_le_of_isPoissonProcess`,
 `IsotropicVariance.variance_passageTime_le_norm_of_isPoissonProcess` (at every point) and
 `IsotropicVariance.exists_isPoissonProcess`. The challenge's definitions come from
@@ -79,7 +80,7 @@ end IsLocalDensity
 open Filter Topology
 
 theorem lintegral_exp_passageTime_le_of_isPoissonProcess {m : ℕ} (hm : 1 ≤ m) {lam : ℝ≥0}
-    (hlam : 0 < lam) {Ω : Type*} [MeasurableSpace Ω] [StandardBorelSpace Ω] {P : Measure Ω}
+    (hlam : 0 < lam) {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     [IsProbabilityMeasure P] {η : Ω → Measure (Pt m)} (hη : IsPoissonProcess lam η P)
     {ρ : Measure (Pt m) → Pt m → ℝ}
     (hρ : IsLocalDensity PoissonConfig.AgreeOn PoissonConfig.IsMovedBy ρ) :
@@ -90,7 +91,7 @@ theorem lintegral_exp_passageTime_le_of_isPoissonProcess {m : ℕ} (hm : 1 ≤ m
           ∫⁻ ω, ENNReal.ofReal (Real.exp
               (|passageTime (ρ (η ω)) 0 x - μ * ‖x‖| / (C * ‖x‖ ^ ((1 - ε) / 2)))) ∂P ≤ 2 := by
   simp only [passageTime_eq_lib]
-  exact IsotropicVariance.lintegral_exp_passageTime_le_of_isPoissonProcess hm hlam hη hρ.toLib
+  exact IsotropicVariance.Providers.lintegral_exp_passageTime_le_of_isPoissonProcess_on_measureSpace hm hlam hη hρ.toLib
 
 theorem variance_passageTime_le_of_isPoissonProcess {m : ℕ} (hm : 1 ≤ m) {lam : ℝ≥0}
     (hlam : 0 < lam) {Ω : Type*} [MeasurableSpace Ω] [StandardBorelSpace Ω] {P : Measure Ω}
