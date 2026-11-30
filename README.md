@@ -219,6 +219,11 @@ conventions, explicit quantifiers in place of "sufficiently large", and cited re
 form the papers use. None changes the main results. The same file records where the formal proofs
 take a different route from the printed ones.
 
+The author copy of [BLM, Theorem 7] states the moment bound for $0 \leq \lambda < 1/K$.
+Its proof gives $0 \leq \lambda < K$. The formalization of the continuum paper uses $K=1$,
+where the two ranges coincide. The publisher's text remains unverified.
+[Gábor Lugosi's author copy, pp. 5 and 9](https://www.researchgate.net/profile/Gabor-Lugosi/publication/38351791_Concentration_inequalities_using_the_entropy_method/links/0fcfd5112ddfd16893000000/Concentration-inequalities-using-the-entropy-method.pdf).
+
 [`docs/bss-errata`](docs/bss-errata) contains two checked lists of errors and proof gaps in the
 papers of Basu, Sidoravicius and Sly: 73 items for [BSS23] and 78 for [BSS26]. They come from a
 written review, not from Lean, and neither list refutes a main theorem. Neither paper formalized here
