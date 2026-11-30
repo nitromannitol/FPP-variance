@@ -257,4 +257,115 @@ theorem overview_modulus_pair_le_eta (X : Setting m) {b : ℝ} (hb : X.IsUpperBo
     ring
   exact (add_le_add (add_le_add (e₁.le.trans t₁) t₂) (t₃.trans_eq (by ring))).trans hfin
 
+
+
+/-- The overview endpoint modulus in the original slab, for center slope at most one. -/
+theorem overview_modulus_second_moment :
+    ∀ (m : ℕ), 1 ≤ m → ∀ X : Setting.{u} m, X.IsNormalized → ∀ b : ℝ, X.IsUpperBound b →
+      ∀ Cstar : ℝ, 0 < Cstar → ∀ η : ℝ, 0 < η →
+        ∃ h : ℝ, 0 < h ∧ ∀ c₁ : ℝ, 0 < c₁ → c₁ ≤ 1 → ∀ K : ℕ, ∃ N₀ : ℝ,
+          ∀ A N : ℝ, N₀ ≤ N → Standing X Cstar K A N → ∀ n : ℝ, c₁ * N ≤ n → n ≤ N →
+            ∀ p : CubePair m, p.IsAdmissible n (W K A n) 1 →
+              eLpNorm (fun ω => Contracts.modulusSup (X.slabTime b p.slab ω) p.first p.second
+                (h * W K A n)) (2 : ℝ≥0∞) X.P ≤ ENNReal.ofReal (η * Q K A n) := by
+  intro m hm X hX b hb Cstar hCstar η hη
+  obtain ⟨CS, hCS, HS⟩ := overview_short_profiles m hm X hX b hb Cstar hCstar
+  obtain ⟨CP, hCP, HP⟩ := profilesStatement_holds m hm X hX b hb Cstar hCstar
+  obtain ⟨CL, hCL, HL⟩ := overviewTransverseStatement_holds m hm X hX b hb Cstar hCstar
+  let C := max CS CP
+  have hC : 0 < C := hCS.trans_le (le_max_left _ _)
+  have hCS_le : CS ≤ C := le_max_left _ _
+  have hCP_le : CP ≤ C := le_max_right _ _
+  obtain ⟨γ, hγ, hγ4, hγη⟩ := exists_gamma_le
+    (4 * momentConst 1 2 * (2 / Real.log 2) * C * (2 * logConst m) +
+      4 * momentConst 1 (2 * 2) * C + (7 + 32 * Real.sqrt m))
+    (c := 1 / (2 * ((2 : ℕ) : ℝ) * CL ^ 2)) (by positivity) hη
+  refine ⟨γ ^ 3, pow_pos hγ 3, fun c₁ hc₁ hc₁1 K => ?_⟩
+  have hl2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have hγ1 : γ ≤ 1 := by linarith only [hγ4]
+  have hγ2 : γ ≤ 1 / 2 := by linarith only [hγ4]
+  have hh : 0 < γ ^ 3 := pow_pos hγ 3
+  have h8 : γ ^ 3 ≤ 1 / 8 := (pow_le_pow_left₀ hγ.le hγ2 3).trans_eq (by norm_num)
+  let L : ℕ := 2 * boxRadius m (γ ^ 3)
+  set ε : ℝ := 1 / (4 * (Real.sqrt m * L + 1)) with hεdef
+  have hsb : 0 ≤ Real.sqrt m * L :=
+    mul_nonneg (Real.sqrt_nonneg _) (Nat.cast_nonneg _)
+  have hden : 0 < 4 * (Real.sqrt m * L + 1) :=
+    mul_pos four_pos (add_pos_of_nonneg_of_pos hsb one_pos)
+  have hε : 0 < ε := div_pos one_pos hden
+  obtain ⟨NS, HS'⟩ := HS (γ * c₁) (mul_pos hγ hc₁) K
+  obtain ⟨NP, HP'⟩ := HP c₁ hc₁ K
+  obtain ⟨NL, HL'⟩ := HL c₁ hc₁ hc₁1 K
+  obtain ⟨NW, HW⟩ := Profiles.exists_W_le Cstar (γ * c₁) ε (mul_pos hγ hc₁) hε
+  obtain ⟨NQ, HQ⟩ := Profiles.exists_log_le (γ⁻¹ / Real.log 2 ^ 2) c₁ hc₁
+  refine ⟨max (max NS NP) (max NL (max (max NW NQ) (3 / c₁))),
+    fun A N hN hS n hn hnN p hp => ?_⟩
+  have hNS : NS ≤ N := (le_max_left _ _).trans ((le_max_left _ _).trans hN)
+  have hNP : NP ≤ N := (le_max_right _ _).trans ((le_max_left _ _).trans hN)
+  have hNL : NL ≤ N := (le_max_left _ _).trans ((le_max_right _ _).trans hN)
+  have hNW : NW ≤ N := (le_max_left _ _).trans ((le_max_left _ _).trans
+    ((le_max_right _ _).trans ((le_max_right _ _).trans hN)))
+  have hNQ : NQ ≤ N := (le_max_right _ _).trans ((le_max_left _ _).trans
+    ((le_max_right _ _).trans ((le_max_right _ _).trans hN)))
+  have hN3 : 3 / c₁ ≤ N := (le_max_right _ _).trans
+    ((le_max_right _ _).trans ((le_max_right _ _).trans hN))
+  obtain ⟨hK, hA, -, -, hreg⟩ := id hS
+  have h3 : 3 ≤ c₁ * N := by rw [div_le_iff₀ hc₁] at hN3; linarith only [hN3]
+  have hn3 : 3 ≤ n := h3.trans hn
+  have hn0 : 0 < n := by linarith only [hn3]
+  have hA0 : 0 < A := by linarith only [hA]
+  have hγn : 0 < γ * n := mul_pos hγ hn0
+  have hlo : γ * c₁ * N ≤ γ * n := by
+    rw [mul_assoc]; exact mul_le_mul_of_nonneg_left hn hγ.le
+  have hhi : γ * n ≤ N := (mul_le_of_le_one_left hn0.le hγ1).trans hnN
+  have hhi4 : γ * n ≤ N / 4 := by
+    have h := mul_le_mul_of_nonneg_right hγ4.le hn0.le
+    linarith only [h, hnN]
+  have hσε := HW K hK A N hA0.le hNW hreg (γ * n) hlo hhi
+  have hεL : ε * (Real.sqrt m * L) ≤ 1 / 4 := by
+    rw [hεdef, div_mul_eq_mul_div, one_mul, div_le_iff₀ hden]
+    linarith only
+  have hσL : W K A (γ * n) * (Real.sqrt m * L) ≤ γ * n / 4 := by
+    calc W K A (γ * n) * (Real.sqrt m * L) ≤
+          ε * (γ * n) * (Real.sqrt m * L) := mul_le_mul_of_nonneg_right hσε hsb
+      _ = γ * n * (ε * (Real.sqrt m * L)) := by ring
+      _ ≤ γ * n * (1 / 4) := mul_le_mul_of_nonneg_left hεL hγn.le
+      _ = γ * n / 4 := by ring
+  have hQ1 : 1 ≤ γ * Q K A n := by
+    have hq := HQ K hK A N hA hNQ n hn
+    have hlog : Real.log 2 ≤ Real.log (2 + N) :=
+      Real.log_le_log (by norm_num) (by linarith only [hn3, hnN])
+    have hlog2 : Real.log 2 ^ 2 ≤ Real.log (2 + N) ^ 2 := pow_le_pow_left₀ hl2.le hlog 2
+    have hγQ : γ⁻¹ ≤ Q K A n := by
+      have h2 := mul_le_mul_of_nonneg_left hlog2
+        (div_nonneg (inv_nonneg.2 hγ.le) (sq_nonneg (Real.log 2)))
+      have e : γ⁻¹ / Real.log 2 ^ 2 * Real.log 2 ^ 2 = γ⁻¹ := by field_simp
+      linarith only [h2, e, hq]
+    calc (1 : ℝ) = γ * γ⁻¹ := (mul_inv_cancel₀ hγ.ne').symm
+      _ ≤ γ * Q K A n := mul_le_mul_of_nonneg_left hγQ hγ.le
+  have hσ : 0 < W K A (γ * n) :=
+    Real.sqrt_pos.mpr (mul_pos hγn (Profiles.Q_pos hA0 hγn))
+  have H₀ := overview_cutData_of hp (by linarith only [hn3]) hh h8 hσ
+    (by rw [cutRatio_cube hγ]; exact W_le_rpow_mul_W hA0.le hγ hγ1 hn0.le)
+  have H : OverviewCutData p (γ * n) (W K A (γ * n)) (γ⁻¹ * W K A n) L := by
+    simpa only [L, cutRatio_cube hγ, tubeRatio_eq_inv hh] using H₀
+  have hQγ := Profiles.Q_pos (K := K) hA0 hγn
+  have hQn := Profiles.Q_pos (K := K) hA0 hn0
+  have hprofκ : ∀ q : CubePair m, q.IsAdmissible (γ * n) (W K A (γ * n)) (3 / 2) →
+      IsOs X.P 1 (C * Q K A (γ * n)) (fun ω => pairSup (X.passTime ω) q.first q.second) ∧
+        IsOs X.P 1 (C * Q K A (γ * n))
+          (fun ω => pairSup (X.slabTime b q.slab ω) q.first q.second) := by
+    intro q hq
+    obtain ⟨hT, hD⟩ := HS' A N hNS hS (γ * n) hlo hhi4 q hq
+    have hθ := mul_le_mul_of_nonneg_right hCS_le hQγ.le
+    exact ⟨hT.mono_scale zero_le_one (mul_pos hCS hQγ) hθ,
+      hD.mono_scale zero_le_one (mul_pos hCS hQγ) hθ⟩
+  have hprofn : IsOs X.P 1 (C * Q K A n)
+      (fun ω => pairSup (X.slabTime b p.slab ω) p.first p.second) := by
+    have hD := (HP' A N hNP hS n hn hnN p hp).2
+    exact hD.mono_scale zero_le_one (mul_pos hCP hQn)
+      (mul_le_mul_of_nonneg_right hCP_le hQn.le)
+  exact overview_modulus_pair_le_eta X hb hC hCL hγ hγ4 hK hA (by linarith only [hn3]) hp H
+    hσL hQ1 hprofκ hprofn (HL' A N hNL hS n hn hnN p hp) hγη
+
 end IsotropicVariance.Paper.Closing
