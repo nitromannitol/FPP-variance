@@ -179,4 +179,82 @@ lemma overview_log_card_box_le_log (m : ℕ) {γ : ℝ} (hγ : 0 < γ) (hγ2 : �
     _ ≤ 2 * (logConst m * Real.log (2 / γ)) := mul_le_mul_of_nonneg_left hold (by norm_num)
     _ = (2 * logConst m) * Real.log (2 / γ) := by ring
 
+
+/-- The second-moment estimate for one pair, after choosing the cut ratio. -/
+theorem overview_modulus_pair_le_eta (X : Setting m) {b : ℝ} (hb : X.IsUpperBound b) {CP CL γ η A n : ℝ}
+    {K : ℕ} {p : CubePair m} (hCP : 0 < CP) (hCL : 0 < CL) (hγ : 0 < γ) (hγ4 : γ < 1 / 4)
+    (hK : 10 ≤ K) (hA : 1 ≤ A) (hn : 2 < n) (hp : p.IsAdmissible n (W K A n) 1)
+    (H : OverviewCutData p (γ * n) (W K A (γ * n)) (γ⁻¹ * W K A n)
+      (2 * boxRadius m (γ ^ 3)))
+    (hσL : W K A (γ * n) * (Real.sqrt m * ((2 * boxRadius m (γ ^ 3) : ℕ) : ℝ)) ≤ γ * n / 4)
+    (hQ1 : 1 ≤ γ * Q K A n)
+    (hprofκ : ∀ q : CubePair m, q.IsAdmissible (γ * n) (W K A (γ * n)) (3 / 2) →
+      IsOs X.P 1 (CP * Q K A (γ * n)) (fun ω => pairSup (X.passTime ω) q.first q.second) ∧
+        IsOs X.P 1 (CP * Q K A (γ * n))
+          (fun ω => pairSup (X.slabTime b q.slab ω) q.first q.second))
+    (hprofn : IsOs X.P 1 (CP * Q K A n)
+      (fun ω => pairSup (X.slabTime b p.slab ω) p.first p.second))
+    (hlocn : IsOs X.P 2 CL (fun ω => (W K A n)⁻¹ *
+      Contracts.maxSegmentDeviation (p.slab.density b (X.ρ ω)) p.slab.set p.first p.second))
+    (hγη : (4 * momentConst 1 (2) * (2 / Real.log 2) * CP * (2 * logConst m) +
+        4 * momentConst 1 (2 * (2)) * CP + (7 + 32 * Real.sqrt m)) *
+        (Real.exp (-(1 / (2 * ((2 : ℕ) : ℝ) * CL ^ 2) * γ⁻¹ ^ 2)) +
+          γ ^ (2 / 5 : ℝ) * Real.log (2 / γ) + γ) ≤ η) :
+    eLpNorm (fun ω => Contracts.modulusSup (X.slabTime b p.slab ω) p.first p.second
+        (γ ^ 3 * W K A n)) (2 : ℝ≥0∞) X.P ≤ ENNReal.ofReal (η * Q K A n) := by
+  have hn0 : 0 < n := by linarith only [hn]
+  have hA0 : 0 < A := by linarith only [hA]
+  have hγ1 : γ ≤ 1 := by linarith only [hγ4]
+  have hγ2 : γ ≤ 1 / 2 := by linarith only [hγ4]
+  have hγn : 0 < γ * n := mul_pos hγ hn0
+  have hQn := Profiles.Q_pos (K := K) hA0 hn0
+  have hmain := overview_eLpNorm_modulus_phi_le X hb hCP hCL hγ hA hn hp H hσL hprofκ hprofn hlocn (k := 2) (by omega)
+  refine hmain.trans (ENNReal.ofReal_le_ofReal ?_)
+  set k : ℕ := 2
+  have hl2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have hm1 := momentConst_pos 1 k
+  have hm2 := momentConst_pos 1 (2 * k)
+  have hG0 : 0 ≤ Real.log (2 + 4 * ((box m ((2 * boxRadius m (γ ^ 3)))).card : ℝ) ^ 2) :=
+    Real.log_nonneg (by
+      have := sq_nonneg ((box m ((2 * boxRadius m (γ ^ 3)))).card : ℝ)
+      linarith only [this])
+  have hlog : 0 ≤ Real.log (2 / γ) :=
+    Real.log_nonneg (by rw [le_div_iff₀ hγ]; linarith only [hγ1])
+  have hG : Real.log (2 + 4 * ((box m (2 * boxRadius m (γ ^ 3))).card : ℝ) ^ 2) ≤
+      (2 * logConst m) * Real.log (2 / γ) := overview_log_card_box_le_log m hγ hγ2
+  have hlc : 0 ≤ 2 * logConst m := by
+    have hsq := Real.sqrt_nonneg (m : ℝ)
+    have hlogc : 0 ≤ Real.log (2 * (3 / 2 + 4 * Real.sqrt m + 2) + 1) :=
+      Real.log_nonneg (by linarith only [hsq])
+    have h6 : 0 ≤ Real.log 6 := Real.log_nonneg (by norm_num)
+    unfold logConst
+    positivity
+  have hr : 0 ≤ γ ^ (2 / 5 : ℝ) := Real.rpow_nonneg hγ.le _
+  have hQ := Profiles.Q_le_rpow_mul (K := K) hK hA0.le hγn.le hn0.le hγ hγ1 le_rfl
+  have t₂ := euclid_terms_le hγ hγ1 hn0 (Real.sqrt_nonneg (m : ℝ)) hQn.le
+    (Profiles.W_sq (K := K) (A := A) hA0.le hn0.le) hQ1
+  have hc₁ : 0 ≤ 4 * momentConst 1 k * (2 / Real.log 2) * CP :=
+    mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hm1.le) (div_nonneg zero_le_two hl2.le)) hCP.le
+  have t₁ := union_term_le hc₁ hG0 hQn.le hr hQ hG
+  have hk' : 1 ≤ k := by omega
+  have hk0 : (0 : ℝ) < k := by exact_mod_cast hk'
+  set x := Real.exp (-(1 / (2 * (k : ℝ) * CL ^ 2) * γ⁻¹ ^ 2)) with hxdef
+  have hx0 : 0 ≤ x := (Real.exp_pos _).le
+  have htail : (2 * Real.exp (-(γ⁻¹ / CL) ^ 2)) ^ (1 / (2 * (k : ℝ))) ≤ 2 * x := by
+    refine (tail_le _ hk').trans_eq ?_
+    rw [hxdef, show (γ⁻¹ / CL) ^ 2 / (2 * (k : ℝ)) = 1 / (2 * (k : ℝ) * CL ^ 2) * γ⁻¹ ^ 2 by
+      field_simp]
+  have t₃ := mul_le_mul_of_nonneg_left htail
+    (mul_nonneg zero_le_two (mul_nonneg hm2.le (mul_pos hCP hQn).le))
+  have hfin := final_le (Q := Q K A n) (mul_nonneg hc₁ hlc)
+    (mul_nonneg (mul_nonneg (by norm_num) hm2.le) hCP.le)
+    (add_nonneg (by norm_num) (mul_nonneg (by norm_num) (Real.sqrt_nonneg _)))
+    hx0 (mul_nonneg hr hlog) hγ.le hQn.le hγη
+  have e₁ : 4 * (momentConst 1 k * (2 / Real.log 2 * (CP * Q K A (γ * n)) *
+      Real.log (2 + 4 * ((box m ((2 * boxRadius m (γ ^ 3)))).card : ℝ) ^ 2))) =
+      4 * momentConst 1 k * (2 / Real.log 2) * CP *
+        (Q K A (γ * n) * Real.log (2 + 4 * ((box m ((2 * boxRadius m (γ ^ 3)))).card : ℝ) ^ 2)) := by
+    ring
+  exact (add_le_add (add_le_add (e₁.le.trans t₁) t₂) (t₃.trans_eq (by ring))).trans hfin
+
 end IsotropicVariance.Paper.Closing
