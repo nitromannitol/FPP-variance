@@ -7,6 +7,8 @@ module
 
 public import CurvatureVariance.Paper.Defs.Gain
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Basic.Real.ENatENNReal
+public import Mathlib.Data.Set.Card
 import Mathlib.Analysis.Convex.Segment
 import Mathlib.Analysis.Normed.Lp.PiLp
 import Mathlib.Tactic.Positivity
@@ -17,7 +19,7 @@ import Mathlib.Tactic.Positivity
 An elementary piece of the proof of Lemma `lem:fewtranslates`, **counting translates met by a
 tube**: the projection onto the `e₂` axis of the fine cubes within index distance `r` of the
 segment `[j, k]` meets at most `2 + (|j − k| + 2r)/L ≤ 3 + |k − j| + 2r` of the translates of a
-block by multiples of `L w e₂` (`card_translates_meet_tube_le`).
+block by multiples of `L w e₂` (`encard_translates_meet_tube_le`).
 -/
 
 @[expose] public section
@@ -125,53 +127,56 @@ theorem card_filter_mul_mem_Ioc_le {L : ℕ} (hL : 1 ≤ L) {α β : ℝ} (hαβ
   · have : 0 ≤ (β - α) / L := div_nonneg (by linarith) hL0.le
     linarith
 
-open Classical in
-/-- **Counting translates** (the proof of Lemma `lem:fewtranslates`): the tube
-`tubeIndices j k r` meets at most `3 + |k − j| + 2r` of the index boxes
-`L (g − v e₂) + o + {0, …, L−1}^{d−1}`, `0 ≤ v < V`, of the translates of a block by multiples of
-`L w e₂` (sharper: `2 + (|k − j| + 2r)/L`). -/
-theorem card_translates_meet_tube_le (hm : 1 ≤ m) {L : ℕ} (hL : 1 ≤ L) (o g j k : Fin m → ℤ)
-    (r : ℝ≥0∞) (V : ℕ) :
-    (({v ∈ Finset.range V | ∃ j' ∈ tubeIndices j k r, ∀ c : Fin m,
-        (L : ℤ) * (g - ((v : ℕ) : ℤ) • transverseUnit m) c + o c ≤ j' c ∧
-          j' c < (L : ℤ) * (g - ((v : ℕ) : ℤ) • transverseUnit m) c + o c + L}).card : ℝ≥0∞) ≤
-      3 + ENNReal.ofReal ‖transversePoint (k - j)‖ + 2 * r := by
+/-- The translate count in the proof of Lemma 6.4. For all integer shifts by the block width,
+the number of translates meeting the tube is at most `2 + (|k − j| + 2r)/L`. -/
+theorem encard_translates_meet_tube_le (hm : 1 ≤ m) {L : ℕ} (hL : 1 ≤ L) (o g j k : Fin m → ℤ)
+    (r : ℝ≥0∞) :
+    ({v : ℤ | ∃ j' ∈ tubeIndices j k r, ∀ c : Fin m,
+        (L : ℤ) * (g - v • transverseUnit m) c + o c ≤ j' c ∧
+          j' c < (L : ℤ) * (g - v • transverseUnit m) c + o c + L}.encard : ℝ≥0∞) ≤
+      2 + (ENNReal.ofReal ‖transversePoint (k - j)‖ + 2 * r) / L := by
+  classical
   rcases eq_or_ne r ⊤ with hr | hr
-  · simp [hr]
+  · simp [hr, ENNReal.top_div_of_ne_top]
   set r₀ := r.toReal with hr₀
   have hr0 : 0 ≤ r₀ := ENNReal.toReal_nonneg
   have hrr : r = ENNReal.ofReal r₀ := (ENNReal.ofReal_toReal hr).symm
   set c₀ : Fin m := ⟨0, hm⟩
   set lo : ℝ := min (j c₀ : ℝ) (k c₀)
   set hi : ℝ := max (j c₀ : ℝ) (k c₀)
-  set Sv := {v ∈ Finset.range V | ∃ j' ∈ tubeIndices j k r, ∀ c : Fin m,
-        (L : ℤ) * (g - ((v : ℕ) : ℤ) • transverseUnit m) c + o c ≤ j' c ∧
-          j' c < (L : ℤ) * (g - ((v : ℕ) : ℤ) • transverseUnit m) c + o c + L}
-  -- the integers `s = g c₀ − v`
-  have hinj : Set.InjOn (fun v : ℕ => g c₀ - (v : ℤ)) (Sv : Set ℕ) := by
-    intro v _ v' _ h
-    simp only [sub_right_inj, Nat.cast_inj] at h
-    exact h
-  have hcardS : (Sv.image fun v : ℕ => g c₀ - (v : ℤ)).card = Sv.card :=
-    Finset.card_image_of_injOn hinj
+  set shifts : Set ℤ := {v | ∃ j' ∈ tubeIndices j k r, ∀ c : Fin m,
+    (L : ℤ) * (g - v • transverseUnit m) c + o c ≤ j' c ∧
+      j' c < (L : ℤ) * (g - v • transverseUnit m) c + o c + L}
+  set origins := (fun v : ℤ => g c₀ - v) '' shifts
+  set lower : ℝ := lo - r₀ - o c₀ - L
+  set upper : ℝ := hi + r₀ - o c₀
   have hL0 : (0 : ℝ) < L := by exact_mod_cast hL
   have hlohi : lo ≤ hi := min_le_max
-  have hbound := card_filter_mul_mem_Ioc_le hL (α := lo - r₀ - o c₀ - L) (β := hi + r₀ - o c₀)
-    (by linarith)
-    (Sv.image fun v : ℕ => g c₀ - (v : ℤ)) (by
-      intro s hs
-      obtain ⟨v, hv, rfl⟩ := Finset.mem_image.1 hs
-      obtain ⟨-, j', hj', hbox⟩ := Finset.mem_filter.1 hv
-      have hproj := coord_bounds_of_mem_tubeIndices hr0 (hrr ▸ hj') c₀
-      obtain ⟨h1, h2⟩ := hbox c₀
-      have hunit : ((v : ℤ) • transverseUnit m) c₀ = v := by
-        simp [transverseUnit, c₀]
-      simp only [Pi.sub_apply, hunit] at h1 h2
-      have h1' : (L : ℝ) * ((g c₀ : ℝ) - v) + o c₀ ≤ j' c₀ := by exact_mod_cast h1
-      have h2' : (j' c₀ : ℝ) < (L : ℝ) * ((g c₀ : ℝ) - v) + o c₀ + L := by exact_mod_cast h2
-      push_cast
-      constructor <;> linarith [hproj.1, hproj.2])
-  rw [hcardS] at hbound
+  have hinj : Function.Injective (fun v : ℤ => g c₀ - v) := by
+    intro v w h
+    exact sub_right_inj.mp h
+  have hinterval : ∀ s ∈ origins, lower < (L : ℝ) * s ∧ (L : ℝ) * s ≤ upper := by
+    rintro s ⟨v, ⟨j', hj', hbox⟩, rfl⟩
+    have hproj := coord_bounds_of_mem_tubeIndices hr0 (hrr ▸ hj') c₀
+    obtain ⟨h1, h2⟩ := hbox c₀
+    have hunit : (v • transverseUnit m) c₀ = v := by
+      simp [transverseUnit, c₀]
+    simp only [Pi.sub_apply, hunit] at h1 h2
+    have h1' : (L : ℝ) * ((g c₀ : ℝ) - v) + o c₀ ≤ j' c₀ := by exact_mod_cast h1
+    have h2' : (j' c₀ : ℝ) < (L : ℝ) * ((g c₀ : ℝ) - v) + o c₀ + L := by exact_mod_cast h2
+    dsimp only [lower, upper]
+    push_cast
+    constructor <;> linarith [hproj.1, hproj.2]
+  have hfinite : origins.Finite := by
+    refine (Finset.finite_toSet (Finset.Ioc ⌊lower / L⌋ ⌊upper / L⌋)).subset ?_
+    intro s hs
+    obtain ⟨h1, h2⟩ := hinterval s hs
+    rw [Finset.mem_coe, Finset.mem_Ioc, Int.floor_lt, Int.le_floor,
+      div_lt_iff₀ hL0, le_div_iff₀ hL0]
+    exact ⟨by simpa [mul_comm] using h1, by simpa [mul_comm] using h2⟩
+  have hordered : lower ≤ upper := by dsimp only [lower, upper]; linarith
+  have hbound := card_filter_mul_mem_Ioc_le hL hordered hfinite.toFinset
+    (fun s hs => hinterval s (hfinite.mem_toFinset.1 hs))
   have hkj : |((k c₀ : ℝ) - j c₀)| ≤ ‖transversePoint (k - j)‖ := by
     have hc : transversePoint (k - j) c₀ = (k c₀ : ℝ) - j c₀ := by
       simp [transversePoint]
@@ -185,19 +190,51 @@ theorem card_translates_meet_tube_le (hm : 1 ≤ m) {L : ℕ} (hL : 1 ≤ L) (o 
       linarith [h.2]
     · rw [max_eq_left h', min_eq_right h']
       linarith [h.1]
-  have hnum : 0 ≤ hi - lo + 2 * r₀ := by
-    have : lo ≤ hi := min_le_max
-    linarith
-  have hfrac : ((hi + r₀ - o c₀) - (lo - r₀ - o c₀ - L)) / L ≤ hi - lo + 2 * r₀ + 1 := by
+  have hdiv : (upper - lower) / L ≤ (‖transversePoint (k - j)‖ + 2 * r₀) / L + 1 := by
     rw [div_le_iff₀ hL0]
-    have hL1 : (1 : ℝ) ≤ L := by exact_mod_cast hL
-    nlinarith
-  have hreal : (Sv.card : ℝ) ≤ 3 + ‖transversePoint (k - j)‖ + 2 * r₀ := by linarith
-  calc ((Sv.card : ℕ) : ℝ≥0∞) = ENNReal.ofReal (Sv.card : ℝ) := by simp
-    _ ≤ ENNReal.ofReal (3 + ‖transversePoint (k - j)‖ + 2 * r₀) := ENNReal.ofReal_le_ofReal hreal
-    _ = 3 + ENNReal.ofReal ‖transversePoint (k - j)‖ + 2 * r := by
-      rw [ENNReal.ofReal_add (by positivity) (by positivity),
-        ENNReal.ofReal_add (by norm_num) (norm_nonneg _), hrr, ENNReal.ofReal_mul (by norm_num)]
+    dsimp only [lower, upper]
+    rw [add_mul, div_mul_cancel₀ _ hL0.ne', one_mul]
+    linarith
+  have hreal : (hfinite.toFinset.card : ℝ) ≤
+      2 + (‖transversePoint (k - j)‖ + 2 * r₀) / L := by linarith
+  rw [← hinj.encard_image shifts, hfinite.encard_eq_coe_toFinset_card, ENat.toENNReal_coe]
+  calc
+    (hfinite.toFinset.card : ℝ≥0∞) = ENNReal.ofReal (hfinite.toFinset.card : ℝ) := by simp
+    _ ≤ ENNReal.ofReal (2 + (‖transversePoint (k - j)‖ + 2 * r₀) / L) :=
+      ENNReal.ofReal_le_ofReal hreal
+    _ = _ := by
+      rw [ENNReal.ofReal_add (by norm_num) (by positivity), ENNReal.ofReal_div_of_pos hL0,
+        ENNReal.ofReal_add (norm_nonneg _) (by positivity), ENNReal.ofReal_mul (by norm_num), ← hrr]
       norm_num
+
+open Classical in
+/-- A bound on the count of translates meeting the tube in a finite range of shifts. -/
+theorem card_translates_meet_tube_le (hm : 1 ≤ m) {L : ℕ} (hL : 1 ≤ L) (o g j k : Fin m → ℤ)
+    (r : ℝ≥0∞) (V : ℕ) :
+    (({v ∈ Finset.range V | ∃ j' ∈ tubeIndices j k r, ∀ c : Fin m,
+        (L : ℤ) * (g - ((v : ℕ) : ℤ) • transverseUnit m) c + o c ≤ j' c ∧
+          j' c < (L : ℤ) * (g - ((v : ℕ) : ℤ) • transverseUnit m) c + o c + L}).card : ℝ≥0∞) ≤
+      3 + ENNReal.ofReal ‖transversePoint (k - j)‖ + 2 * r := by
+  set selected := {v ∈ Finset.range V | ∃ j' ∈ tubeIndices j k r, ∀ c : Fin m,
+      (L : ℤ) * (g - ((v : ℕ) : ℤ) • transverseUnit m) c + o c ≤ j' c ∧
+        j' c < (L : ℤ) * (g - ((v : ℕ) : ℤ) • transverseUnit m) c + o c + L}
+  have hsub : Int.ofNat '' (selected : Set ℕ) ⊆ {v : ℤ | ∃ j' ∈ tubeIndices j k r, ∀ c : Fin m,
+      (L : ℤ) * (g - v • transverseUnit m) c + o c ≤ j' c ∧
+        j' c < (L : ℤ) * (g - v • transverseUnit m) c + o c + L} := by
+    rintro v ⟨n, hn, rfl⟩
+    exact (Finset.mem_filter.1 hn).2
+  have hcount := ENat.toENNReal_mono (Set.encard_le_encard hsub)
+  rw [Int.ofNat_injective.encard_image, Set.encard_coe_eq_coe_finsetCard, ENat.toENNReal_coe] at hcount
+  refine hcount.trans ((encard_translates_meet_tube_le hm hL o g j k r).trans ?_)
+  have hL1 : (1 : ℝ≥0∞) ≤ L := by exact_mod_cast hL
+  have hdiv : (ENNReal.ofReal ‖transversePoint (k - j)‖ + 2 * r) / (L : ℝ≥0∞) ≤
+      ENNReal.ofReal ‖transversePoint (k - j)‖ + 2 * r := by
+    simpa only [div_one] using ENNReal.div_le_div_left hL1
+      (ENNReal.ofReal ‖transversePoint (k - j)‖ + 2 * r)
+  calc
+    _ ≤ 2 + (ENNReal.ofReal ‖transversePoint (k - j)‖ + 2 * r) := add_le_add_right hdiv 2
+    _ ≤ _ := by
+      rw [add_assoc]
+      exact add_le_add_left (by norm_num : (2 : ℝ≥0∞) ≤ 3) _
 
 end CurvatureVariance.Paper.Gain

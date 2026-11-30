@@ -9,6 +9,7 @@ import CurvatureVariance.Statements.Main.LintegralExpPassageTimeLe
 import CurvatureVariance.Statements.Main.EvariancePassageTimeFloorVertexLeUniform
 import CurvatureVariance.Statements.Main.EvariancePassageTimeFloorVertexLe
 import CurvatureVariance.Paper.Closing.Main
+import CurvatureVariance.Paper.Proofs.Gain.AVAlgebra
 import CurvatureVariance.Statements.Inputs.AeExistsIsPathWalkCostEqPassageTime
 import CurvatureVariance.Statements.Inputs.BlmProposition1
 import CurvatureVariance.Statements.Inputs.BondCriticalProbBounds
@@ -74,6 +75,7 @@ beyond `propext`, `Classical.choice` and `Quot.sound`.
 #print axioms CurvatureVariance.evariance_passageTime_floorVertex_le
 #print axioms CurvatureVariance.Paper.Closing.variance_passageTime_le
 #print axioms CurvatureVariance.Paper.Closing.slabsBounds_holds
+#print axioms CurvatureVariance.Paper.Gain.encard_translates_meet_tube_le
 #print axioms CurvatureVariance.ae_exists_isPath_walkCost_eq_passageTime
 #print axioms CurvatureVariance.blm_proposition1
 #print axioms CurvatureVariance.bondCriticalProb_bounds
