@@ -73,7 +73,7 @@ notion the theorems use is defined below, as the paper defines it.
   `evariance` is then its variance.
 
 The companion theorem `exists_isPoissonProcess` states that the Poisson process of every
-intensity exists on a probability space, so the hypothesis
+intensity exists on a standard Borel probability space, so the hypothesis
 `IsPoissonProcess lam η P` can be met.
 
 The proof of each theorem is left open here; it is supplied by the module
@@ -219,7 +219,7 @@ open Filter Topology
 
 /-- **Fluctuation bound for general densities** (Theorem 1.2, `thm:general`), for a homogeneous
 Poisson process. Let `d = m + 1 ≥ 2`, let `η` be a Poisson process of intensity `lam > 0` on a
-standard Borel probability space, and let the density `ρ` satisfy Assumption A (`ass:local`). Then
+probability space, and let the density `ρ` satisfy Assumption A (`ass:local`). Then
 the time constant `μ = lim_{t→∞} t⁻¹ E[T(0, t e₁)]` exists, and there are `ε > 0` and `C > 0` such
 that, for every point `x` with `|x| ≥ 1`, the passage time `T(0, x)` is a random variable with
 `E[exp(|T(0, x) − μ|x|| / (C |x|^{(1−ε)/2}))] ≤ 2`. -/

@@ -98,17 +98,18 @@ for $\vert x\vert\ge1$.
 ## The main theorems in Lean
 
 The main theorems are in [`CurvatureVariance/Statements/Main`](CurvatureVariance/Statements/Main)
-and [`IsotropicVariance/Statements/Main`](IsotropicVariance/Statements/Main), one theorem per file.
-The table lists the theorem statements used by the comparators.
+and [`IsotropicVariance/Statements/Main`](IsotropicVariance/Statements/Main), with the general
+probability-space statements in [`IsotropicVariance/Providers`](IsotropicVariance/Providers).
+The table links each comparator challenge and the library theorem that supplies its proof.
 
-| Paper | Lean declaration |
-| --- | --- |
-| Lattice paper, Theorem 1.1 | [`CurvatureVariance.lintegral_exp_passageTime_le`](CurvatureVariance/Statements/Main/LintegralExpPassageTimeLe.lean) |
-| Continuum paper, Theorem 1.1 | [`IsotropicVariance.Providers.lintegral_exp_passageTime_le_on_measureSpace`](IsotropicVariance/Providers/WhiteNoiseOnProbabilitySpace.lean) |
-| Continuum paper, Theorem 1.2, white noise | [`IsotropicVariance.Providers.lintegral_exp_passageTime_le_of_isWhiteNoise_on_measureSpace`](IsotropicVariance/Providers/WhiteNoiseOnProbabilitySpace.lean) |
-| Continuum paper, Theorem 1.2, Poisson process | [`IsotropicVariance.Providers.lintegral_exp_passageTime_le_of_isPoissonProcess_on_measureSpace`](IsotropicVariance/Providers/PoissonOnProbabilitySpace.lean) |
+| Paper | Challenge | Library theorem |
+| --- | --- | --- |
+| Lattice paper, Theorem 1.1 | [Lattice variance](Audit/LatticeVariance/Challenge.lean) | [`CurvatureVariance.lintegral_exp_passageTime_le`](CurvatureVariance/Statements/Main/LintegralExpPassageTimeLe.lean) |
+| Continuum paper, Theorem 1.1 | [Convolution density](Audit/IsotropicMetric/Challenge.lean) | [`IsotropicVariance.Providers.lintegral_exp_passageTime_le_on_measureSpace`](IsotropicVariance/Providers/WhiteNoiseOnProbabilitySpace.lean) |
+| Continuum paper, Theorem 1.2, white noise | [White noise](Audit/WhiteNoiseGeneral/Challenge.lean) | [`IsotropicVariance.Providers.lintegral_exp_passageTime_le_of_isWhiteNoise_on_measureSpace`](IsotropicVariance/Providers/WhiteNoiseOnProbabilitySpace.lean) |
+| Continuum paper, Theorem 1.2, Poisson process | [Poisson process](Audit/PoissonGeneral/Challenge.lean) | [`IsotropicVariance.Providers.lintegral_exp_passageTime_le_of_isPoissonProcess_on_measureSpace`](IsotropicVariance/Providers/PoissonOnProbabilitySpace.lean) |
 
-The continuum exponential-moment bounds also hold on arbitrary probability spaces. The
+The continuum exponential-moment challenges allow arbitrary probability spaces. The
 [white-noise and convolution proofs](IsotropicVariance/Providers/WhiteNoiseOnProbabilitySpace.lean)
 transport the estimate from the law of the white-noise configuration. The
 [Poisson proof](IsotropicVariance/Providers/PoissonOnProbabilitySpace.lean) transports it from
