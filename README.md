@@ -21,7 +21,7 @@ $\vert x\vert^{1-\varepsilon}$ for some $\varepsilon\gt0$, improving Kesten's bo
 $\vert x\vert$: on $\mathbb Z^d$ in every direction in which the limit shape satisfies a curvature
 condition, and for rotationally invariant models on $\mathbb R^d$ in every dimension. The Lean
 proofs of the main results use only the standard axioms. The [formalization notes](docs/FORMALIZATION-NOTES.md)
-record the statement choices and the scope of the cited results.
+record the statement choices and where the Lean proofs differ from the printed ones.
 
 ## The papers
 
@@ -177,50 +177,12 @@ How to read the statements:
   time is almost everywhere measurable. The variance is Mathlib's `evariance`, with values in
   $[0,\infty]$, so a finite bound asserts finite variance.
 
-## Results of other works
-
-Every result of other works that the proofs use is stated in [`CurvatureVariance/Statements/Inputs`](CurvatureVariance/Statements/Inputs)
-or [`IsotropicVariance/Statements/Cited`](IsotropicVariance/Statements/Cited), in the form the
-papers use it, and proved. The lattice declarations are in the namespace `CurvatureVariance`, the
-continuum ones in `IsotropicVariance.Cited`.
-
-| Source | Lean declaration | Content |
-| --- | --- | --- |
-| [ADH, Theorem 2.1] | [`exists_tendsto_passageTime_div`](CurvatureVariance/Statements/Inputs/ExistsTendstoPassageTimeDiv.lean) | Under (W), $T(0,ne_1)/n$ converges almost surely and in $L^1$. |
-| [ADH, Theorem 2.5] | [`timeConstant_pos`](CurvatureVariance/Statements/Inputs/TimeConstantPos.lean) | Under (W), $\mu(e_1)\gt0$. |
-| [ADH, Theorem 2.6] | [`pos_iff_forall_pos_of_isLatticeSymmetric`](CurvatureVariance/Statements/Inputs/PosIffForallPosOfIsLatticeSymmetric.lean) | A continuous, subadditive, homogeneous function with the symmetries of $\mathbb Z^d$ is positive away from $0$ if and only if it is positive at $e_1$. |
-| [ADH, Theorems 2.1, 2.5, 2.6] | [`exists_isTimeConstant`](CurvatureVariance/Statements/Companions/ExistsIsTimeConstant.lean) | Under (W), the time constant exists and extends to a norm. |
-| [ADH, Theorem 3.13] | [`measure_abs_passageTime_sub_integral_le`](CurvatureVariance/Statements/Inputs/MeasureAbsPassageTimeSubIntegralLe.lean) | Gaussian concentration of $T(0,x)$ on the scale $\Vert x\Vert_1^{1/2}$. |
-| [ADH, Theorem 3.33] | [`integral_passageTime_le_timeConstant_add`](CurvatureVariance/Statements/Inputs/IntegralPassageTimeLeTimeConstantAdd.lean) | $\mathbb ET(0,x)\le\mu(x)+C(\vert x\vert\log\vert x\vert)^{1/2}$. |
-| [ADH, Proposition 4.4] | [`ae_exists_isPath_walkCost_eq_passageTime`](CurvatureVariance/Statements/Inputs/AeExistsIsPathWalkCostEqPassageTime.lean) | Geodesics exist almost surely. |
-| [Kes86, Proposition 5.8] | [`measure_exists_isPath_walkCost_lt_le`](CurvatureVariance/Statements/Inputs/MeasureExistsIsPathWalkCostLtLe.lean) | Under (W), long self-avoiding paths from the origin have passage time at least a constant times their number of edges, outside an exponentially small probability. |
-| [DCT, Theorem 1.1(1)] | [`measure_reachable_sphere_le`](CurvatureVariance/Statements/Inputs/MeasureReachableSphereLe.lean) | Below $p_c(d)$, the probability that the origin is joined to distance $n$ decays exponentially; with it, Kesten's bound holds under (W). |
-| — | [`bondCriticalProb_bounds`](CurvatureVariance/Statements/Inputs/BondCriticalProbBounds.lean) | $1/(2d)\le p_c(d)\le1$, so (W) can be met. |
-| [BR, Proposition 2.1] | [`variance_mul_log_le_of_entropy_le`](CurvatureVariance/Statements/Inputs/VarianceMulLogLeOfEntropyLe.lean) | The modified Poincaré inequality, in the instance the paper applies. |
-| [BLM, Proposition 1] | [`blm_proposition1`](CurvatureVariance/Statements/Inputs/BlmProposition1.lean) | The Efron–Stein inequality. |
-| [AKM, Lemma A.1] | [`IsOs.measure_ge_le`](CurvatureVariance/Statements/Inputs/IsOsMeasureGeLe.lean) | Tail bounds for a variable that is $\mathcal O_s$. |
-| [AKM, Lemma A.1] | [`isOs_of_measure_ge_le`](CurvatureVariance/Statements/Inputs/IsOsOfMeasureGeLe.lean) | The converse: tail bounds give $\mathcal O_s$. |
-| [AKM, Lemma A.3(ii)] | [`IsOs.mul`](CurvatureVariance/Statements/Inputs/IsOsMul.lean) | The product rule for $\mathcal O_s$. |
-| [AKM, Lemma A.4] | [`exists_isOs_integral`](CurvatureVariance/Statements/Inputs/ExistsIsOsIntegral.lean) | The sum rule for $\mathcal O_s$. |
-| [AKM, Lemma A.1] | [`IsOs.measure_ge_le`](IsotropicVariance/Statements/Cited/IsOsMeasureGeLe.lean) | Continuum library: tail bounds for $\mathcal O_s$. |
-| [AKM, Lemma A.1] | [`isOs_of_measure_ge_le`](IsotropicVariance/Statements/Cited/IsOsOfMeasureGeLe.lean) | Continuum library: tail bounds give $\mathcal O_s$. |
-| [AKM, Lemma A.4] | [`isOs_integral_of_one_le`](IsotropicVariance/Statements/Cited/IsOsIntegralOfOneLe.lean) | The sum rule for $s\ge1$. |
-| [BLM, Corollary 3] | [`blm_corollary3`](IsotropicVariance/Statements/Cited/BlmCorollary3.lean) | Concentration by the entropy method. |
-| [BLM, Theorem 7] | [`blm_theorem7`](IsotropicVariance/Statements/Cited/BlmTheorem7.lean) | Concentration by the entropy method, in the case $K=1$ that the paper uses. |
-| [HN, Lemma 4.2] | [`hn_lemma4_2`](IsotropicVariance/Statements/Cited/HnLemma42.lean) | A doubling inequality gives a rate of convergence. |
-| [BLM, Proposition 1] | [`blm_proposition1`](IsotropicVariance/Statements/Cited/BlmProposition1.lean) | Continuum library: the Efron–Stein inequality. |
-| [BR, Proposition 2.1] | [`variance_mul_log_le_of_entropy_le`](IsotropicVariance/Statements/Cited/VarianceMulLogLeOfEntropyLe.lean) | Continuum library: Proposition 1.3 of the paper, in the instance it applies. |
-
-Kesten's bound assumes $\nu(\lbrace0\rbrace)\lt p_T(d)$, the critical value for a finite expected
-cluster size. It holds under (W) because $p_T(d)=p_c(d)$ [DCT, Theorem 1.1].
-
 ## Deviations and errata
 
 The Lean statements follow the versions of the papers in [`papers/`](papers/), and differ from the
 printed statements only in form. [`docs/FORMALIZATION-NOTES.md`](docs/FORMALIZATION-NOTES.md) lists
 these 33 deviations, 19 for the lattice paper and 14 for the continuum paper. They are mostly
-conventions, explicit quantifiers in place of "sufficiently large", and cited results stated in the
-form the papers use. None changes the main results. The same file records where the formal proofs
+conventions and explicit quantifiers in place of "sufficiently large". None changes the main results. The same file records where the formal proofs
 take a different route from the printed ones.
 
 The author copy of [BLM, Theorem 7] states the moment bound for $0 \leq \lambda < 1/K$.
@@ -235,6 +197,10 @@ uses a result of [BSS23] or [BSS26].
 
 ## Scope
 
+- **Results of other works.** The proofs also use results of [ADH], [Kes86], [DCT], [BR], [BLM],
+  [AKM] and [HN]. Each is proved in the repository, in
+  [`CurvatureVariance/Statements/Inputs`](CurvatureVariance/Statements/Inputs) for the lattice paper
+  and [`IsotropicVariance/Statements/Cited`](IsotropicVariance/Statements/Cited) for the continuum paper.
 - **Theorem 1.2 of the continuum paper** is stated as two theorems, one for each noise.
 - **Lattice statements at $\lfloor n\xi\rfloor$.** The floor is taken coordinatewise
   (`floorVertex`). The uniform bound is a corollary of the variance bound after Theorem 1.1; the
@@ -249,7 +215,7 @@ uses a result of [BSS23] or [BSS26].
 - **No `sorry`.** The libraries have none. Each comparator challenge `Audit/<Name>/Challenge.lean`
   leaves the proofs of its theorems as intentional `sorry`, and the build prints one warning for each.
 - **Standard axioms only.** [`scripts/Axioms.lean`](scripts/Axioms.lean) prints the axioms of the main
-  theorems, the cited results and the comparator theorems.
+  theorems and the comparator theorems.
   [`scripts/check-axioms.py`](scripts/check-axioms.py) fails on any axiom other than `propext`,
   `Classical.choice` and `Quot.sound`.
 - **Independent check of the statements.** Each main theorem is restated using Mathlib alone in a
@@ -316,12 +282,12 @@ about 145,000 lines, built on Mathlib alone.
 
 ```text
 CurvatureVariance/
-  Statements/    the lattice statements: Main (the main theorems), Inputs (the cited results),
+  Statements/    the lattice statements: Main (the main theorems), Inputs (results of other works),
                  Companions (existence and uniqueness of the notions used), and the definitions
   Paper/, Infra/, Providers/
                  the proofs, by section of the paper, and the supporting library
 IsotropicVariance/
-  Statements/    the continuum statements: Main, Cited (the cited results), Companions, definitions
+  Statements/    the continuum statements: Main, Cited (results of other works), Companions, definitions
   Paper/, Infra/, Providers/
                  the proofs and the supporting library
 Audit/           the four comparator challenges and their solutions
