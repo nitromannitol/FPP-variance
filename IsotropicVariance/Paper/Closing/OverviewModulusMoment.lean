@@ -101,4 +101,82 @@ theorem overview_eLpNorm_modulus_phi_le (X : Setting m) {b : ℝ} (hb : X.IsUppe
     rw [hd] at this
     linarith only [this]
 
+
+
+/-- Twice the standard grid radius covers the cut points for a pair of slope at most one. -/
+lemma overview_cutData_of {p : CubePair m} {n Wn σ h : ℝ} (hp : p.IsAdmissible n Wn 1)
+    (hn : 2 < n) (hh : 0 < h) (h8 : h ≤ 1 / 8) (hσ : 0 < σ)
+    (hWσ : Wn ≤ cutRatio h ^ (-(3 / 4 : ℝ)) * σ) :
+    OverviewCutData p (cutRatio h * n) σ (tubeRatio h * Wn) (2 * boxRadius m h) := by
+  obtain ⟨hd, h1, h1W, h2, h2W, hsl⟩ := hp
+  let p₀ : CubePair m := ⟨p.motion, p.dist, p.side₁, p.side₂, 0⟩
+  have hp₀ : p₀.IsAdmissible n Wn (1 / 2) := by
+    refine ⟨hd, h1, h1W, h2, h2W, ?_⟩
+    simp [CubePair.centerSlope, p₀]
+  have H₀ := cutData_of hp₀ hn hh h8 hσ hWσ
+  have hn0 : 0 < p.dist := H₀.hn
+  have hoff : ‖p.offset‖ ≤ p.dist := by
+    unfold CubePair.centerSlope at hsl
+    exact (div_le_one hn0).mp hsl
+  have hlam : 0 ≤ tubeRatio h * Wn := H₀.hlam
+  have hsum : 0 ≤ Real.sqrt m * ((p.side₁ + p.side₂) / 2) := by positivity
+  have hR : 2 * (tubeRatio h * Wn) + Real.sqrt m * ((p.side₁ + p.side₂) / 2) ≤
+      2 * (3 / 2 * (tubeRatio h * Wn) + Real.sqrt m * ((p.side₁ + p.side₂) / 2)) := by
+    linarith only [hlam, hsum]
+  have hRdiv : (2 * (tubeRatio h * Wn) + Real.sqrt m * ((p.side₁ + p.side₂) / 2)) / σ ≤
+      2 * ((3 / 2 * (tubeRatio h * Wn) + Real.sqrt m * ((p.side₁ + p.side₂) / 2)) / σ) := by
+    calc _ ≤ (2 * (3 / 2 * (tubeRatio h * Wn) +
+        Real.sqrt m * ((p.side₁ + p.side₂) / 2))) / σ := div_le_div_of_nonneg_right hR hσ.le
+      _ = _ := by ring
+  have hLcast : ((2 * boxRadius m h : ℕ) : ℝ) = 2 * (boxRadius m h : ℝ) := by push_cast; ring
+  refine ⟨hn0, hoff, h1, h2, H₀.hκ0, H₀.hκ, hσ, hlam, ?_, ?_, ?_⟩
+  · rw [hLcast]
+    have hbound := H₀.hLu
+    have hL : (0 : ℝ) ≤ boxRadius m h := Nat.cast_nonneg _
+    linarith only [hbound, hL]
+  · rw [hLcast]
+    have hbound := H₀.hLv
+    have hL : (0 : ℝ) ≤ boxRadius m h := Nat.cast_nonneg _
+    linarith only [hbound, hL]
+  · rw [hLcast]
+    have h := H₀.hLx
+    linarith only [hRdiv, h]
+
+
+/-- The doubled grid retains a logarithmic bound in the inverse cut ratio. -/
+lemma overview_log_card_box_le_log (m : ℕ) {γ : ℝ} (hγ : 0 < γ) (hγ2 : γ ≤ 1 / 2) :
+    Real.log (2 + 4 * ((box m (2 * boxRadius m (γ ^ 3))).card : ℝ) ^ 2) ≤
+      (2 * logConst m) * Real.log (2 / γ) := by
+  let L := boxRadius m (γ ^ 3)
+  have hc₁ : ((box m L).card : ℝ) = (2 * (L : ℝ) + 1) ^ m := by
+    rw [card_box]
+    push_cast
+    ring
+  have hc₂ : ((box m (2 * L)).card : ℝ) = (2 * (2 * (L : ℝ)) + 1) ^ m := by
+    rw [card_box]
+    push_cast
+    ring
+  have hbase : 2 * (2 * (L : ℝ)) + 1 ≤ (2 * (L : ℝ) + 1) ^ 2 := by
+    nlinarith only [sq_nonneg (L : ℝ)]
+  have hcard : ((box m (2 * L)).card : ℝ) ≤ ((box m L).card : ℝ) ^ 2 := by
+    rw [hc₁, hc₂]
+    calc (2 * (2 * (L : ℝ)) + 1) ^ m ≤ ((2 * (L : ℝ) + 1) ^ 2) ^ m :=
+          pow_le_pow_left₀ (by positivity) hbase m
+      _ = ((2 * (L : ℝ) + 1) ^ m) ^ 2 := by rw [← pow_mul, ← pow_mul, mul_comm 2 m]
+  have hcard2 := pow_le_pow_left₀ (Nat.cast_nonneg (box m (2 * L)).card) hcard 2
+  have hG : 2 + 4 * ((box m (2 * L)).card : ℝ) ^ 2 ≤
+      (2 + 4 * ((box m L).card : ℝ) ^ 2) ^ 2 := by
+    nlinarith only [hcard2, sq_nonneg ((box m L).card : ℝ),
+      sq_nonneg (((box m L).card : ℝ) ^ 2)]
+  have hh : 0 < γ ^ 3 := pow_pos hγ 3
+  have h8 : γ ^ 3 ≤ 1 / 8 := (pow_le_pow_left₀ hγ.le hγ2 3).trans_eq (by norm_num)
+  have hold := log_card_box_le_log m hh h8
+  rw [cutRatio_cube hγ] at hold
+  calc Real.log (2 + 4 * ((box m (2 * L)).card : ℝ) ^ 2)
+      ≤ Real.log ((2 + 4 * ((box m L).card : ℝ) ^ 2) ^ 2) :=
+        Real.log_le_log (by positivity) hG
+    _ = 2 * Real.log (2 + 4 * ((box m L).card : ℝ) ^ 2) := by rw [Real.log_pow]; norm_num
+    _ ≤ 2 * (logConst m * Real.log (2 / γ)) := mul_le_mul_of_nonneg_left hold (by norm_num)
+    _ = (2 * logConst m) * Real.log (2 / γ) := by ring
+
 end IsotropicVariance.Paper.Closing
