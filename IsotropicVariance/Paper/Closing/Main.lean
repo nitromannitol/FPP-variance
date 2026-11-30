@@ -59,7 +59,8 @@ Every intermediate statement of the paper is proved, so the implications of
   (`lem:fewtranslates`), `labelsStatement_holds` (`lem:labels`), `residualStatement_holds`
   (`lem:residual`), and from them, with `Proofs.Modified.modifiedPoincareStatement_holds`
   (`prop:BR`), `gainStatement_holds` (`prop:gain`).
-* Section `sec:completion`: `smallMeanStatement_holds` (`lem:smallmean`).
+* Section `sec:completion`: `smallMeanStatement_holds` (`lem:smallmean`) and
+  `improvementStatement_holds` (`prop:induction`).
 * `mainSettingExpStatement_holds` and `mainSettingStatement_holds`: the exponential moments and
   the variance bound for every setting, from the classical bounds, the parent lemma, the
   logarithmic gain and the small mean, by the improvement and the induction
@@ -167,6 +168,12 @@ theorem gainStatement_holds : Contracts.GainStatement.{u} :=
   Proofs.Gain.gainStatement_of_contracts labelsStatement_holds residualStatement_holds
     fewTranslatesStatement_holds Proofs.Modified.modifiedPoincareStatement_holds.{0, 0}
     modulusStatement_holds slabStatement_holds
+
+/-- The induction step (Proposition `prop:induction`). -/
+theorem improvementStatement_holds : Contracts.ImprovementStatement.{u} :=
+  Proofs.Induction.improvementStatement_of_contracts
+    Proofs.Classical.classicalBoundsStatement_holds parentStatement_holds gainStatement_holds
+    smallMeanStatement_holds
 
 /-- The variance bound for every setting. -/
 theorem mainSettingStatement_holds : Contracts.MainSettingStatement.{u} :=

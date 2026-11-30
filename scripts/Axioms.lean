@@ -30,6 +30,7 @@ import CurvatureVariance.Statements.Companions.ExistsIsIIDWeights
 import CurvatureVariance.Statements.Companions.ExistsIsTimeConstant
 import CurvatureVariance.Statements.Companions.IsIIDWeightsUnique
 import CurvatureVariance.Statements.Companions.IsTimeConstantUnique
+import IsotropicVariance.Paper.Closing.Main
 import IsotropicVariance.Statements.Main.LintegralExpPassageTimeLe
 import IsotropicVariance.Providers.PoissonOnProbabilitySpace
 import IsotropicVariance.Providers.WhiteNoiseOnProbabilitySpace
@@ -64,8 +65,9 @@ import IsotropicVariance.Statements.Companions.ExistsIsWhiteNoise
 Prints the axioms of the main theorems of both papers, of the cited results proved in this
 repository, of the existence and uniqueness theorems for the notions the main theorems use (all
 in the `Statements` directories of the two libraries), of the variance bound stated after the
-main theorem of the lattice paper and of its lemma `lem:slabs` as stated, and of the theorems of
-the comparator challenges as proved in their solutions. The axiom check of this repository
+main theorem of the lattice paper and of its lemma `lem:slabs` as stated, of the continuum paper's
+induction step, and of the theorems of the comparator challenges as proved in their solutions.
+The axiom check of this repository
 elaborates this file with `lake env lean` and checks that every theorem depends on no axioms
 beyond `propext`, `Classical.choice` and `Quot.sound`.
 -/
@@ -97,6 +99,7 @@ beyond `propext`, `Classical.choice` and `Quot.sound`.
 #print axioms CurvatureVariance.IsIIDWeights.unique
 #print axioms CurvatureVariance.IsTimeConstant.unique
 
+#print axioms IsotropicVariance.Paper.Closing.improvementStatement_holds
 #print axioms IsotropicVariance.lintegral_exp_passageTime_le
 #print axioms IsotropicVariance.lintegral_exp_passageTime_le_of_isPoissonProcess
 #print axioms IsotropicVariance.lintegral_exp_passageTime_le_of_isWhiteNoise
