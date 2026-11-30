@@ -31,6 +31,7 @@ import CurvatureVariance.Statements.Companions.ExistsIsTimeConstant
 import CurvatureVariance.Statements.Companions.IsIIDWeightsUnique
 import CurvatureVariance.Statements.Companions.IsTimeConstantUnique
 import IsotropicVariance.Paper.Closing.Main
+import IsotropicVariance.Paper.Closing.OverviewModulusMoment
 import IsotropicVariance.Statements.Main.LintegralExpPassageTimeLe
 import IsotropicVariance.Providers.PoissonOnProbabilitySpace
 import IsotropicVariance.Providers.WhiteNoiseOnProbabilitySpace
@@ -100,6 +101,7 @@ beyond `propext`, `Classical.choice` and `Quot.sound`.
 #print axioms CurvatureVariance.IsTimeConstant.unique
 
 #print axioms IsotropicVariance.Paper.Closing.improvementStatement_holds
+#print axioms IsotropicVariance.Paper.Closing.overview_modulus_second_moment
 #print axioms IsotropicVariance.lintegral_exp_passageTime_le
 #print axioms IsotropicVariance.lintegral_exp_passageTime_le_of_isPoissonProcess
 #print axioms IsotropicVariance.lintegral_exp_passageTime_le_of_isWhiteNoise

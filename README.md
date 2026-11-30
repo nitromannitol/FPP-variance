@@ -137,6 +137,10 @@ holds at the points $te_1$ for $t\ge t_0$, and at every point $x$ with $\vert x\
 
 These six are in the namespace `IsotropicVariance`.
 
+The continuum overview's endpoint modulus after (1.5) holds in the original slab for transverse
+center separation at most $n$.
+[`IsotropicVariance.Paper.Closing.overview_modulus_second_moment`](IsotropicVariance/Paper/Closing/OverviewModulusMoment.lean)
+
 The Lean statement of Theorem 1.1 of the lattice paper is
 
 ```lean
