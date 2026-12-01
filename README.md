@@ -14,10 +14,10 @@ A Lean 4 formalization of the two papers
 > preprint, version submitted to arXiv on October 30, 2026 (19 pages), formalized in the library
 > `IsotropicVariance`.
 
-In first-passage percolation, random costs determine how long it takes to travel between two points.
-Both papers bound the variance of the travel time by a sublinear power of the distance.
-The lattice paper treats directions where the limit shape satisfies a curvature condition. The continuum paper treats rotationally invariant models.
-Lean proves the main results of both papers using only its standard axioms.
+The passage time $T(0,x)$ is the distance from $0$ to $x$ in the random metric.
+Both papers prove a bound of the form $\mathrm{Var}[T(0,x)]\le C\vert x\vert^{1-\varepsilon}$ with $\varepsilon>0$.
+On $\mathbb Z^d$ the bound applies near directions where the limit shape satisfies a curvature condition. On $\mathbb R^d$ the paper treats rotationally invariant models.
+Lean proves the exponential moment estimates and their variance bounds using only the standard axioms.
 
 ## The papers
 
