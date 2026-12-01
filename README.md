@@ -14,30 +14,21 @@ A Lean 4 formalization of the two papers
 > preprint, version submitted to arXiv on October 30, 2026 (19 pages), formalized in the library
 > `IsotropicVariance`.
 
-In first-passage percolation, random weights on the edges of $\mathbb Z^d$, or a random density on
-$\mathbb R^d$, define a random metric, and the passage time $T(0,x)$ is the distance from $0$ to
-$x$. The two papers prove that the variance of $T(0,x)$ is at most of order
-$\vert x\vert^{1-\varepsilon}$ for some $\varepsilon\gt0$, improving Kesten's bound of order
-$\vert x\vert$: on $\mathbb Z^d$ in every direction in which the limit shape satisfies a curvature
-condition, and for rotationally invariant models on $\mathbb R^d$ in every dimension. The Lean
-proofs of the main results use only the standard axioms. The [formalization notes](docs/FORMALIZATION-NOTES.md)
-record the statement choices and where the Lean proofs differ from the printed ones.
+In first-passage percolation, random costs determine how long it takes to travel between two points.
+Both papers bound the variance of the travel time by a sublinear power of the distance.
+The lattice paper treats directions where the limit shape satisfies a curvature condition. The continuum paper treats rotationally invariant models.
+Lean proves the main results of both papers using only its standard axioms.
 
 ## The papers
 
-In first-passage percolation, random weights on the edges of a lattice, or a random density on
-space, define a random metric. The *passage time* $T(x,y)$ is the least total weight of a path from
-$x$ to $y$, or the least integral of the density along a curve. By subadditivity, $T(0,x)$ grows
-linearly: the *time constant* $\mu(x)=\lim_{n\to\infty}T(0,nx)/n$ exists and is a norm. The
-question is how far $T(0,x)$ fluctuates around $\mu(x)$.
+The *passage time* $T(x,y)$ is the least total edge weight of a path from $x$ to $y$ on the lattice,
+or the least integral of the density along a curve in the continuum. The *time constant*
+$\mu(x)=\lim_{n\to\infty}T(0,nx)/n$ gives the linear growth rate. The question is how much $T(0,x)$ fluctuates.
 
 Kesten proved that the variance of $T(0,x)$ is at most a constant times $\vert x\vert$, and asked
 for a bound of order $\vert x\vert^{1-\varepsilon}$ [Kes93, Remark 1]. For a long time, bounds of
 order $\vert x\vert/\log\vert x\vert$ were the best known. Basu, Sidoravicius and Sly broke this
-barrier for rotationally invariant first-passage percolation in the plane [BSS23, BSS26]. The two
-papers modify their induction on scales. The continuum paper proves a power bound for rotationally
-invariant models in every dimension. The lattice paper proves it on $\mathbb Z^d$ in every direction
-in which the limit shape is curved. Neither paper uses a result of [BSS23] or [BSS26] as an input.
+barrier for rotationally invariant first-passage percolation in the plane [BSS23, BSS26].
 Statement numbers are those of the versions in [`papers/`](papers/).
 
 ### The lattice paper
@@ -109,12 +100,8 @@ The table links each comparator challenge and the library theorem that supplies 
 | Continuum paper, Theorem 1.2, white noise | [White noise](Audit/WhiteNoiseGeneral/Challenge.lean) | [`IsotropicVariance.Providers.lintegral_exp_passageTime_le_of_isWhiteNoise_on_measureSpace`](IsotropicVariance/Providers/WhiteNoiseOnProbabilitySpace.lean) |
 | Continuum paper, Theorem 1.2, Poisson process | [Poisson process](Audit/PoissonGeneral/Challenge.lean) | [`IsotropicVariance.Providers.lintegral_exp_passageTime_le_of_isPoissonProcess_on_measureSpace`](IsotropicVariance/Providers/PoissonOnProbabilitySpace.lean) |
 
-The continuum exponential-moment challenges allow arbitrary probability spaces. The
-[white-noise and convolution proofs](IsotropicVariance/Providers/WhiteNoiseOnProbabilitySpace.lean)
-transport the estimate from the law of the white-noise configuration. The
-[Poisson proof](IsotropicVariance/Providers/PoissonOnProbabilitySpace.lean) transports it from
-the canonical Poisson carrier. The separate existence companions construct white noise and
-Poisson noise on standard Borel probability spaces.
+The continuum exponential-moment bounds hold on arbitrary probability spaces.
+[Formalization notes](docs/FORMALIZATION-NOTES.md#2-the-continuum-paper-c)
 
 The variance bounds are proved too.
 
@@ -177,7 +164,7 @@ How to read the statements:
   time is almost everywhere measurable. The variance is Mathlib's `evariance`, with values in
   $[0,\infty]$, so a finite bound asserts finite variance.
 
-## Deviations and errata
+## Corrections
 
 The Lean statements follow the versions of the papers in [`papers/`](papers/), and differ from the
 printed statements only in form. [`docs/FORMALIZATION-NOTES.md`](docs/FORMALIZATION-NOTES.md) lists
@@ -224,21 +211,8 @@ uses a result of [BSS23] or [BSS26].
   that the two agree, that only the standard axioms are used, and replays the proof through Lean's
   kernel and independent kernel checkers.
 
-  | Challenge | Main theorem |
-  | --- | --- |
-  | [`Audit/LatticeVariance`](Audit/LatticeVariance) | Lattice paper, Theorem 1.1, and the uniform variance bound |
-  | [`Audit/IsotropicMetric`](Audit/IsotropicMetric) | Continuum paper, Theorem 1.1, and its variance bounds |
-  | [`Audit/WhiteNoiseGeneral`](Audit/WhiteNoiseGeneral) | Continuum paper, Theorem 1.2 for white noise, and its variance bounds |
-  | [`Audit/PoissonGeneral`](Audit/PoissonGeneral) | Continuum paper, Theorem 1.2 for the Poisson process, and its variance bounds |
-
-  The challenges also prove that the notions they define are the intended ones. Under the product
-  law the weights are independent with the given law, and no other law has this property. The time
-  constant, defined as a limit, exists, is a norm and is the almost sure limit of $T(0,nx)/n$. White
-  noise and the Poisson process exist, and $\psi(\chi\ast\omega)$ satisfies Assumption A.
-- **Continuous integration.** The **CI** workflow ("Build and verify") builds both libraries and the
-  comparator files, checks the source requirements, audits the axioms and checks the metadata and
-  this README. The **Comparator audit** workflow ("Comparators") runs the four comparators after each
-  successful build on `main`.
+- **Continuous integration.** CI builds both libraries and checks the axioms and repository metadata.
+  The comparator workflow checks the [four pairs](#the-main-theorems-in-lean) on `main`.
 
 ## Building
 
@@ -250,9 +224,7 @@ lake exe cache get && lake build
 
 The toolchain is `leanprover/lean4:v4.35.0-rc2` ([`lean-toolchain`](lean-toolchain)), with Mathlib
 pinned at commit `065356127b1dc0016f66b7283ce0ce2c4055aa55` in [`lake-manifest.json`](lake-manifest.json).
-The Mathlib cache covers Mathlib only, so the first build compiles both libraries: about one
-CPU-hour, and under 2 GB of memory per compile. Keep the committed `lake-manifest.json`, and do not
-run `lake update`.
+The first build compiles both libraries after fetching Mathlib's cache. Use the committed `lake-manifest.json`.
 
 To print and check the axioms, and to check the source requirements and the metadata:
 
@@ -273,28 +245,16 @@ scripts/verify-comparators.sh                    # all four
 scripts/verify-comparators.sh LatticeVariance    # one of them
 ```
 
-One comparator run takes about 6 to 13 minutes on a 16-core machine.
-
 ## Repository layout
 
-`CurvatureVariance/` and `IsotropicVariance/`, with their root files, contain 976 Lean files with
-about 145,000 lines, built on Mathlib alone.
-
-```text
-CurvatureVariance/
-  Statements/    the lattice statements: Main (the main theorems), Inputs (results of other works),
-                 Companions (existence and uniqueness of the notions used), and the definitions
-  Paper/, Infra/, Providers/
-                 the proofs, by section of the paper, and the supporting library
-IsotropicVariance/
-  Statements/    the continuum statements: Main, Cited (results of other works), Companions, definitions
-  Paper/, Infra/, Providers/
-                 the proofs and the supporting library
-Audit/           the four comparator challenges and their solutions
-docs/            FORMALIZATION-NOTES.md (the deviations) and bss-errata/ (the lists of errors)
-papers/          the two papers (PDF)
-scripts/         the axiom, source, metadata and comparator checks
-```
+| Path | Contents |
+| --- | --- |
+| [`CurvatureVariance/`](CurvatureVariance) | Lattice statements and proofs. |
+| [`IsotropicVariance/`](IsotropicVariance) | Continuum statements and proofs. |
+| [`Audit/`](Audit) | The four comparator challenges and their solutions. |
+| [`papers/`](papers) | The two papers. |
+| [`docs/`](docs) | Formalization notes and errata. |
+| [`scripts/`](scripts) | Axiom, source, metadata and comparator checks. |
 
 ## How this was built
 
