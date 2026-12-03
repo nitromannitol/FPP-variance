@@ -1,7 +1,9 @@
-import IsotropicVariance.Infra.Instances.DistributionCoding
-import IsotropicVariance.Infra.Instances.Passage
-import IsotropicVariance.Paper.Proofs.Bridge.White
-import Mathlib.Probability.IdentDistrib
+module
+
+public import IsotropicVariance.Infra.Instances.DistributionCoding
+public import IsotropicVariance.Infra.Instances.Passage
+public import IsotropicVariance.Paper.Proofs.Bridge.White
+public import Mathlib.Probability.IdentDistrib
 
 /-!
 # Passage-time laws on the white-noise configuration space
@@ -9,6 +11,8 @@ import Mathlib.Probability.IdentDistrib
 A white noise on an arbitrary probability space induces a realization on the
 standard Borel configuration space. Corresponding passage times have the same law.
 -/
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory
 

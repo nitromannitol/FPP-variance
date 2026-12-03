@@ -1,12 +1,16 @@
-import IsotropicVariance.Providers.WhiteNoisePassageLaw
-import IsotropicVariance.Paper.Closing.RescaledImprovement
-import Mathlib.Probability.IdentDistrib
+module
+
+public import IsotropicVariance.Providers.WhiteNoisePassageLaw
+public import IsotropicVariance.Paper.Closing.RescaledImprovement
+public import Mathlib.Probability.IdentDistrib
 
 /-! # Rescaled improvement on white-noise probability spaces
 
 The positive mean slope and the continuum improvement proposition transfer from the
 configuration realization to any probability space carrying white noise.
 -/
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Filter Topology
 open scoped ENNReal

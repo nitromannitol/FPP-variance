@@ -1,12 +1,16 @@
-import IsotropicVariance.Providers.CanonicalPoissonPassageLaw
-import IsotropicVariance.Providers.WhiteNoiseRescaledImprovement
-import IsotropicVariance.Paper.Closing.RescaledImprovement
+module
+
+public import IsotropicVariance.Providers.CanonicalPoissonPassageLaw
+public import IsotropicVariance.Providers.WhiteNoiseRescaledImprovement
+public import IsotropicVariance.Paper.Closing.RescaledImprovement
 
 /-! # Rescaled improvement for Poisson processes
 
 The continuum improvement proposition holds on any probability space carrying a
 positive-intensity Poisson process after normalizing its passage-time slope.
 -/
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Filter Topology
 open scoped ENNReal NNReal
