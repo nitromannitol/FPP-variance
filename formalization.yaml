@@ -194,7 +194,13 @@ status:
     in the direction; for the continuum paper, the bounds at the points t e_1
     and at every point x with |x| large. For the lattice, the repository also
     proves the bound at the points floor(n xi) at one direction, under a
-    hypothesis of its own that the paper does not state. Every result of the
+    hypothesis of its own that the paper does not state. Known limitation: the
+    two lattice fluctuation bounds compared in Audit/LatticeVariance (Theorem
+    1.1 and the uniform variance bound at the points floor(n xi)) hold at the
+    directions satisfying (Curv), and the one-direction bound assumes an
+    expansion of the same form; as the paper and the README note, no direction
+    is currently known to satisfy (Curv) for any law of the edge weights, so
+    these lattice bounds are not yet known to apply to any model. Every result of the
     literature that the proofs use has its own statement and proof in the
     repository (15 statements for the lattice paper, among them the sharpness of
     the phase transition behind Kesten's bound, and 8 for the continuum paper),
