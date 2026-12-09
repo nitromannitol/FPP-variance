@@ -298,9 +298,8 @@ Union's Horizon Europe research and innovation programme, grant agreement No. 10
 
 ## License
 
-The Lean code, the scripts and the documentation are licensed under Apache 2.0; see
-[LICENSE](LICENSE). The papers in `papers/` are © the authors, all rights reserved, and are
-included for reference; they are not covered by the Apache 2.0 license.
+The Lean library, software, documentation and included papers are distributed under the
+[Apache License 2.0](LICENSE). Cited third-party works and dependencies retain their own licenses.
 
 ## References
 

@@ -57,7 +57,7 @@ references:
       - family-names: Bou-Rabee
         given-names: Ahmed
     year: 2026
-    notes: "Included in this repository as papers/CurvatureVariance.pdf, for reference: the version of October 31, 2026 (18 pages). The paper is © the authors and is not covered by the Apache-2.0 license of the code."
+    notes: "Included in this repository as papers/CurvatureVariance.pdf: the version of October 31, 2026 (18 pages). The paper is distributed with the repository under the Apache License 2.0."
   - type: article
     title: "Fluctuation bounds for rotationally invariant first-passage percolation"
     authors:
@@ -66,4 +66,4 @@ references:
       - family-names: Bou-Rabee
         given-names: Ahmed
     year: 2026
-    notes: "Included in this repository as papers/IsotropicVariance.pdf, for reference: the version submitted to arXiv on October 30, 2026 (19 pages). The paper is © the authors and is not covered by the Apache-2.0 license of the code."
+    notes: "Included in this repository as papers/IsotropicVariance.pdf: the version submitted to arXiv on October 30, 2026 (19 pages). The paper is distributed with the repository under the Apache License 2.0."

@@ -103,7 +103,7 @@ sources:
       paper uses them and proved. Every deviation of the Lean
       statements from the printed ones, and every difference of route between the
       formal and the printed proofs, is listed in docs/FORMALIZATION-NOTES.md.
-    license: "© the authors, all rights reserved; included as papers/CurvatureVariance.pdf for reference, not covered by the Apache-2.0 license of the code"
+    license: "Apache-2.0"
     author_endorsement: "participated"
   - title: "Fluctuation bounds for rotationally invariant first-passage percolation"
     authors:
@@ -113,10 +113,15 @@ sources:
     location: "papers/IsotropicVariance.pdf (the version submitted to arXiv on October 30, 2026; 19 pages): Theorem 1.1, Theorem 1.2 for white noise and for the Poisson process, and every result of the literature their proofs cite"
     relationship: "formalizes"
     note: >-
-      Theorems 1.1 and 1.2 are formalized with the paper's hypotheses, on a
-      standard Borel probability space carrying the noise
+      Theorems 1.1 and 1.2 are formalized with the paper's hypotheses. The
+      compared exponential-moment theorems (the white-noise, convolution and
+      Poisson providers in IsotropicVariance/Providers, compared in
+      Audit/WhiteNoiseGeneral and Audit/PoissonGeneral) hold on any probability
+      space carrying the noise. The original library statements
       (lintegral_exp_passageTime_le, and its two forms for Theorem 1.2, one for
-      each noise). Assumption A is formalized as printed (IsLocalDensity): the
+      each noise) assume a standard Borel ambient probability space; the
+      providers obtain the general statements from them by transporting the
+      passage-time laws from the standard Borel configuration carriers. Assumption A is formalized as printed (IsLocalDensity): the
       value of the density at x is determined by the restriction of the noise to
       the closed unit ball around x, and the density is equivariant under the
       proper rigid motions, the compositions of a rotation and a translation.
@@ -135,12 +140,17 @@ sources:
       1.1 and 1.2, Var T(0, t e_1) <= t^(1 - epsilon) for large t and Var T(0, x)
       <= |x|^(1 - epsilon) for large |x|, with epsilon and the threshold chosen
       before the point (variance_passageTime_le, variance_passageTime_le_norm and
-      their forms for Theorem 1.2), for Mathlib's extended variance. The results
+      their forms for Theorem 1.2), for Mathlib's extended variance; these
+      variance declarations, including the two compared in each of
+      Audit/WhiteNoiseGeneral and Audit/PoissonGeneral
+      (variance_passageTime_le_of_isWhiteNoise,
+      variance_passageTime_le_norm_of_isWhiteNoise and their Poisson forms),
+      require a standard Borel ambient probability space. The results
       the proofs cite from [AKM], [BLM], [HN] and [BR] are stated as the paper
       uses them and proved. Every deviation of the Lean statements from the
       printed ones, and every difference of route between the formal and the
       printed proofs, is listed in docs/FORMALIZATION-NOTES.md.
-    license: "© the authors, all rights reserved; included as papers/IsotropicVariance.pdf for reference, not covered by the Apache-2.0 license of the code"
+    license: "Apache-2.0"
     author_endorsement: "participated"
   - title: "Rotationally invariant first passage percolation: Concentration and scaling relations"
     authors:
@@ -383,7 +393,10 @@ fidelity:
     the time constant enter as predicates on the law of the configuration and on
     a norm, both proved to exist and to be unique; the variance bounds that
     follow are also proved, for the extended variance. Continuum paper: the
-    noise lives on a standard Borel probability space; Theorem 1.2 is stated as
+    compared exponential-moment theorems hold on any probability space carrying
+    the noise, while the original library statements and the continuum variance
+    declarations (including the two compared in each continuum configuration)
+    assume a standard Borel ambient probability space; Theorem 1.2 is stated as
     two theorems, one for each noise; the time constant enters by its defining
     limit, which each main theorem asserts to exist; the constant C is a positive
     real number; the expectation of the exponential is a Lebesgue integral with
